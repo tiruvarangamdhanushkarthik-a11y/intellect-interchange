@@ -17,8 +17,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="border-t border-[#A9C8DA]/45 bg-white/80 backdrop-blur-xl relative z-20 pt-16 pb-12 text-[#62666B]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+    <footer className="liquid-glass-panel rounded-none border-t border-b-0 border-x-0 border-t-white/80 relative z-20 pt-16 pb-12 text-[#62666B] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-[#A9C8DA]/30">
           {/* Brand & Mission Statement */}
           <div className="space-y-3 max-w-md">
@@ -63,7 +63,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </button>
             <button
               onClick={handleOpenCommunity}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#A9C8DA]/25 border border-[#A9C8DA]/60 hover:border-[#D66A36] text-[#202124] transition-all cursor-pointer shadow-xs"
+              className="liquid-glass-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-white/70 hover:border-[#D66A36] text-[#202124] transition-all cursor-pointer shadow-xs"
             >
               <Users className="w-3.5 h-3.5 text-[#D66A36]" />
               <span>WhatsApp Hub</span>
@@ -71,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </button>
             <button
               onClick={scrollToTop}
-              className="p-2 rounded-full bg-white border border-[#A9C8DA]/60 hover:border-[#D66A36] text-[#62666B] hover:text-[#202124] transition-all ml-auto md:ml-0 cursor-pointer shadow-xs"
+              className="liquid-glass-pill p-2 rounded-full border-white/70 hover:border-[#D66A36] text-[#62666B] hover:text-[#202124] transition-all ml-auto md:ml-0 cursor-pointer shadow-xs"
               title="Return to top"
               aria-label="Return to top"
             >

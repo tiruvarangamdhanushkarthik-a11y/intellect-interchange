@@ -4,7 +4,8 @@ import {
   ExternalLink, 
   MessageSquare, 
   Sparkles, 
-  ArrowUpRight 
+  ArrowUpRight,
+  Radio
 } from 'lucide-react';
 import { OFFICIAL_WHATSAPP_COMMUNITY_URL } from '../../data/communitiesData';
 
@@ -33,7 +34,7 @@ const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6'
 
 export const ConnectSection: React.FC = () => {
   const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@dhanushkarthik-2ndcollege';
-  const INSTAGRAM_PROFILE_URL = 'https://instagram.com/2ndcollege';
+  const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/2ndcollege';
 
   const handleOpenLink = (url: string) => {
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -63,14 +64,14 @@ export const ConnectSection: React.FC = () => {
         </span>
       </div>
 
-      {/* Hero WhatsApp Community Card */}
-      <div className="bg-white/75 backdrop-blur-2xl rounded-3xl p-8 sm:p-12 mb-8 relative overflow-hidden border border-[#A9C8DA]/55 shadow-[0_16px_48px_rgba(32,33,36,0.06)]">
+      {/* Hero WhatsApp Community Card (Liquid Glass Panel) */}
+      <div className="liquid-glass-panel rounded-3xl p-8 sm:p-12 mb-8 relative overflow-hidden border-white/75 shadow-[0_20px_52px_rgba(32,33,36,0.06)]">
         {/* Subtle ambient Ice Blue radial illumination */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#A9C8DA]/30 to-transparent rounded-full blur-3xl -z-0 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-[#A9C8DA]/20 to-transparent rounded-full blur-3xl -z-0 pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#A9C8DA]/25 border border-[#A9C8DA]/70">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/40 border border-white/70 shadow-xs">
             <Users className="w-3.5 h-3.5 text-[#D66A36]" />
             <span className="text-[10px] font-mono tracking-widest text-[#202124] uppercase font-bold">
               OFFICIAL HUB
@@ -88,7 +89,7 @@ export const ConnectSection: React.FC = () => {
           <div className="pt-2">
             <button
               onClick={() => handleOpenLink(OFFICIAL_WHATSAPP_COMMUNITY_URL)}
-              className="btn-studio-primary text-xs sm:text-sm px-7 py-3 flex items-center gap-2.5 group cursor-pointer"
+              className="liquid-btn-primary text-xs sm:text-sm px-7 py-3 flex items-center gap-2.5 group cursor-pointer"
             >
               <Users className="w-4 h-4 text-white" />
               <span>JOIN THE COMMUNITY</span>
@@ -98,24 +99,47 @@ export const ConnectSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Secondary Social Channels: YouTube & Instagram Grid */}
+      {/* Podcast Announcement Card (Liquid Glass Panel) */}
+      <div className="liquid-glass-panel rounded-2xl p-6 sm:p-8 mb-8 border-white/75 relative overflow-hidden shadow-[0_14px_40px_rgba(32,33,36,0.05)]">
+        <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D66A36]/15 border border-[#D66A36]/30">
+              <Radio className="w-3.5 h-3.5 text-[#D66A36] animate-pulse" />
+              <span className="text-[10px] font-mono tracking-widest text-[#D66A36] uppercase font-bold">
+                ANNOUNCEMENT
+              </span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#202124] font-display">
+              PODCAST — STARTING SOON
+            </h3>
+            <p className="text-xs sm:text-sm text-[#62666B] font-normal leading-relaxed">
+              Conversations, ideas and perspectives worth sharing. Our podcast is coming soon.
+            </p>
+          </div>
+          <span className="px-3.5 py-1.5 rounded-full liquid-glass-pill text-[11px] font-mono text-[#D66A36] font-semibold border-white/80 self-start sm:self-auto shrink-0 shadow-xs">
+            COMING SOON
+          </span>
+        </div>
+      </div>
+
+      {/* Secondary Social Channels: YouTube & Instagram Grid (Liquid Glass Cards) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         {/* YouTube Card */}
         <div
           onClick={() => handleOpenLink(YOUTUBE_CHANNEL_URL)}
-          className="bg-white/70 backdrop-blur-xl p-7 sm:p-8 rounded-2xl border border-[#A9C8DA]/50 hover:border-[#D66A36] hover:bg-white/85 transition-all duration-300 group cursor-pointer relative overflow-hidden shadow-[0_8px_30px_rgba(32,33,36,0.04)] hover:shadow-md"
+          className="liquid-glass-interactive p-7 sm:p-8 rounded-2xl border-white/70 hover:border-[#D66A36]/60 transition-all duration-300 group cursor-pointer relative overflow-hidden shadow-[0_12px_36px_rgba(32,33,36,0.04)]"
         >
-          <div className="flex items-start justify-between gap-4 mb-4">
+          <div className="flex items-start justify-between gap-4 mb-4 relative z-10">
             <div className="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
               <YouTubeIcon className="w-6 h-6 text-red-600" />
             </div>
 
-            <div className="p-2 rounded-full bg-[#A9C8DA]/25 text-[#62666B] group-hover:bg-[#D66A36] group-hover:text-white transition-colors">
+            <div className="p-2 rounded-full bg-white/40 border border-white/60 text-[#62666B] group-hover:bg-[#D66A36] group-hover:text-white transition-colors">
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 relative z-10">
             <span className="text-[10px] font-mono tracking-widest text-[#D66A36] uppercase font-semibold">
               YOUTUBE • @dhanushkarthik-2ndcollege
             </span>
@@ -123,7 +147,7 @@ export const ConnectSection: React.FC = () => {
               2ND COLLEGE YOUTUBE
             </h4>
             <p className="text-xs text-[#62666B] font-normal leading-relaxed pt-1">
-              Official video destination for 2ND COLLEGE broadcasts, visual essays, and engineering dialogues exploring sovereign software.
+              Official video channel for 2ND COLLEGE. Direct channel link for broadcasts, essays, and sovereign software dialogues.
             </p>
           </div>
         </div>
@@ -131,35 +155,35 @@ export const ConnectSection: React.FC = () => {
         {/* Instagram Card */}
         <div
           onClick={() => handleOpenLink(INSTAGRAM_PROFILE_URL)}
-          className="bg-white/70 backdrop-blur-xl p-7 sm:p-8 rounded-2xl border border-[#A9C8DA]/50 hover:border-[#D66A36] hover:bg-white/85 transition-all duration-300 group cursor-pointer relative overflow-hidden shadow-[0_8px_30px_rgba(32,33,36,0.04)] hover:shadow-md"
+          className="liquid-glass-interactive p-7 sm:p-8 rounded-2xl border-white/70 hover:border-[#D66A36]/60 transition-all duration-300 group cursor-pointer relative overflow-hidden shadow-[0_12px_36px_rgba(32,33,36,0.04)]"
         >
-          <div className="flex items-start justify-between gap-4 mb-4">
+          <div className="flex items-start justify-between gap-4 mb-4 relative z-10">
             <div className="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
               <InstagramIcon className="w-6 h-6 text-pink-500" />
             </div>
 
-            <div className="p-2 rounded-full bg-[#A9C8DA]/25 text-[#62666B] group-hover:bg-[#D66A36] group-hover:text-white transition-colors">
+            <div className="p-2 rounded-full bg-white/40 border border-white/60 text-[#62666B] group-hover:bg-[#D66A36] group-hover:text-white transition-colors">
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <span className="text-[10px] font-mono tracking-widest text-[#62666B] uppercase font-semibold">
-              COMMUNITY DISPATCHES
+          <div className="space-y-1.5 relative z-10">
+            <span className="text-[10px] font-mono tracking-widest text-[#D66A36] uppercase font-semibold">
+              INSTAGRAM • @2ndcollege
             </span>
             <h4 className="text-xl font-bold tracking-tight text-[#202124] font-display">
-              @2ndcollege
+              2ND COLLEGE INSTAGRAM
             </h4>
             <p className="text-xs text-[#62666B] font-normal leading-relaxed pt-1">
-              Short-form mental models, quote archives, backstage build clips, and community discussions.
+              Official 2ND COLLEGE Instagram. Visual ideas, mental models, backstage build notes, and community updates.
             </p>
           </div>
         </div>
       </div>
 
       {/* Direct Collaboration Inquiry Banner */}
-      <div className="bg-[#A9C8DA]/18 backdrop-blur-xl p-6 sm:p-8 rounded-2xl border border-[#A9C8DA]/55 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 hover:bg-[#A9C8DA]/25 transition-colors">
-        <div className="space-y-1">
+      <div className="liquid-glass-subtle p-6 sm:p-8 rounded-2xl border-white/70 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 transition-all hover:scale-[1.005]">
+        <div className="space-y-1 relative z-10">
           <span className="text-[10px] font-mono tracking-widest text-[#202124] uppercase flex items-center gap-2 font-bold">
             <Sparkles className="w-3.5 h-3.5 text-[#D66A36]" />
             <span>COLLABORATION & CREATIVE INQUIRIES</span>
@@ -174,7 +198,7 @@ export const ConnectSection: React.FC = () => {
 
         <button
           onClick={() => handleOpenLink(OFFICIAL_WHATSAPP_COMMUNITY_URL)}
-          className="btn-studio-secondary text-xs px-5 py-2.5 flex items-center gap-2 cursor-pointer self-stretch sm:self-auto"
+          className="liquid-btn-secondary text-xs px-5 py-2.5 flex items-center gap-2 cursor-pointer self-stretch sm:self-auto relative z-10"
         >
           <MessageSquare className="w-3.5 h-3.5 text-[#D66A36]" />
           <span>Message the Studio</span>

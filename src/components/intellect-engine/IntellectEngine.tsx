@@ -79,7 +79,7 @@ export const IntellectEngine: React.FC<IntellectEngineProps> = ({ initialQuery =
           body: JSON.stringify({
             contents: [{
               parts: [{
-                text: `You are the Socratic Intellect Engine for Intellect Interchange.co. 
+                text: `You are the Socratic Intellect Engine for 2ND COLLEGE. 
 Analyze this philosophical question deeply: "${q}".
 You MUST respond strictly in valid JSON matching this schema:
 {
@@ -269,7 +269,7 @@ Return ONLY the raw JSON without markdown code fences.`
                 AI CAN PROVIDE PERSPECTIVES. YOU DECIDE WHAT TO BELIEVE.
               </span>
               <span className="text-[11px] text-slate-400 font-light">
-                Intellect Interchange rejects uncritical algorithmic certainty. Every synthesis is a catalyst for your own discernment.
+                2ND COLLEGE rejects uncritical algorithmic certainty. Every synthesis is a catalyst for your own discernment.
               </span>
             </div>
           </div>
@@ -446,7 +446,7 @@ Return ONLY the raw JSON without markdown code fences.`
               Intellect Engine AI Settings
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed font-light">
-              Intellect Interchange comes with pre-loaded Socratic syntheses. If you have a personal Google Gemini API Key, you can enter it here to synthesize any arbitrary question in real-time.
+              2ND COLLEGE comes with pre-loaded Socratic syntheses. If you have a personal Google Gemini API Key, you can enter it here to synthesize any arbitrary question in real-time.
             </p>
 
             <div className="space-y-2">

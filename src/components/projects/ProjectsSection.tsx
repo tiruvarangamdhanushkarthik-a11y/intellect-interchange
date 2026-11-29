@@ -179,24 +179,24 @@ export const ProjectsSection: React.FC = () => {
               <button
                 key={proj.id}
                 onClick={() => setSelectedProjectId(proj.id)}
-                className={`w-full text-left p-5 rounded-2xl transition-all duration-300 relative overflow-hidden group cursor-pointer backdrop-blur-xl ${
+                className={`w-full text-left p-5 rounded-2xl transition-all duration-300 relative overflow-hidden group cursor-pointer ${
                   isSelected
-                    ? 'bg-white/85 border-2 border-[#D66A36] shadow-[0_12px_32px_rgba(214,106,54,0.12)]'
-                    : 'bg-white/65 border border-[#A9C8DA]/50 hover:bg-white/80 hover:border-[#A9C8DA]/80 shadow-[0_6px_20px_rgba(32,33,36,0.03)]'
+                    ? 'liquid-glass-panel border-2 border-[#D66A36] shadow-[0_16px_40px_rgba(214,106,54,0.16),inset_0_1.5px_1px_rgba(255,255,255,1)] scale-[1.01]'
+                    : 'liquid-glass-card border-white/65 hover:border-white/90 hover:scale-[1.01]'
                 }`}
               >
                 {/* Active Indicator Accent Line */}
                 {isSelected && (
-                  <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-[#D66A36]" />
+                  <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-[#D66A36] z-10" />
                 )}
 
-                <div className="flex items-start justify-between gap-3 mb-2">
+                <div className="flex items-start justify-between gap-3 mb-2 relative z-10">
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
                         isSelected
                           ? 'bg-[#D66A36]/15 text-[#D66A36]'
-                          : 'bg-[#A9C8DA]/25 text-[#62666B] group-hover:text-[#202124]'
+                          : 'bg-white/40 text-[#62666B] group-hover:text-[#202124]'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -215,14 +215,14 @@ export const ProjectsSection: React.FC = () => {
                     className={`text-[9px] font-mono px-2 py-0.5 rounded-full border ${
                       proj.statusType === 'orange'
                         ? 'border-[#D66A36]/40 bg-[#D66A36]/10 text-[#D66A36] font-bold'
-                        : 'border-[#A9C8DA]/70 bg-[#A9C8DA]/25 text-[#202124] font-semibold'
+                        : 'border-white/70 bg-white/40 text-[#202124] font-semibold'
                     }`}
                   >
                     {proj.status}
                   </span>
                 </div>
 
-                <p className="text-xs text-[#62666B] line-clamp-2 font-normal">
+                <p className="text-xs text-[#62666B] line-clamp-2 font-normal relative z-10">
                   {proj.tagline}
                 </p>
               </button>
@@ -231,9 +231,9 @@ export const ProjectsSection: React.FC = () => {
         </div>
 
         {/* Right Detail Showcase: Active Project Overview & Timeline */}
-        <div className="lg:col-span-7 bg-white/75 backdrop-blur-2xl rounded-2xl p-6 sm:p-8 space-y-7 border border-[#A9C8DA]/55 shadow-[0_16px_48px_rgba(32,33,36,0.06)]">
+        <div className="lg:col-span-7 liquid-glass-panel rounded-2xl p-6 sm:p-8 space-y-7 border-white/75 shadow-[0_20px_52px_rgba(32,33,36,0.06)] relative overflow-hidden">
           {/* Active Project Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#A9C8DA]/30">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#A9C8DA]/30 relative z-10">
             <div>
               <div className="flex items-center gap-2 mb-1.5">
                 <span className="w-2 h-2 rounded-full animate-pulse bg-[#D66A36]" />
@@ -253,7 +253,7 @@ export const ProjectsSection: React.FC = () => {
               {activeProject.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-0.5 rounded-full bg-[#A9C8DA]/20 border border-[#A9C8DA]/50 text-[10px] font-mono text-[#202124] font-medium"
+                  className="px-2.5 py-0.5 rounded-full bg-white/40 border border-white/70 text-[10px] font-mono text-[#202124] font-medium shadow-xs"
                 >
                   {tech}
                 </span>
@@ -262,12 +262,12 @@ export const ProjectsSection: React.FC = () => {
           </div>
 
           {/* Description */}
-          <p className="text-sm sm:text-base text-[#202124] font-normal leading-relaxed">
+          <p className="text-sm sm:text-base text-[#202124] font-normal leading-relaxed relative z-10">
             {activeProject.description}
           </p>
 
           {/* Development Update Timeline */}
-          <div className="space-y-4 pt-2">
+          <div className="space-y-4 pt-2 relative z-10">
             <div className="flex items-center gap-2 text-xs font-mono tracking-wider text-[#202124] uppercase font-bold">
               <GitBranch className="w-3.5 h-3.5 text-[#D66A36]" />
               <span>DEVELOPMENT UPDATES & TIMELINE</span>
@@ -333,8 +333,8 @@ export const ProjectsSection: React.FC = () => {
         </button>
 
         {showArchive && (
-          <div className="mt-4 p-5 rounded-xl bg-white/70 backdrop-blur-xl border border-[#A9C8DA]/50 space-y-3 animate-in fade-in duration-300 shadow-[0_8px_24px_rgba(32,33,36,0.04)]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#A9C8DA]/30">
+          <div className="mt-4 p-5 rounded-xl liquid-glass-panel border-white/70 space-y-3 animate-in fade-in duration-300 shadow-[0_12px_32px_rgba(32,33,36,0.04)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#A9C8DA]/30 relative z-10">
               <div>
                 <h4 className="text-xs font-mono font-bold text-[#202124] uppercase">
                   PAVANPUTRA MUSCLE FACTORY
@@ -343,11 +343,11 @@ export const ProjectsSection: React.FC = () => {
                   Gymnasium brand identity and early digital presence architecture.
                 </p>
               </div>
-              <span className="px-2 py-0.5 rounded bg-[#A9C8DA]/25 border border-[#A9C8DA]/60 text-[9px] font-mono text-[#202124] font-semibold self-start sm:self-auto">
+              <span className="px-2 py-0.5 rounded bg-white/40 border border-white/70 text-[9px] font-mono text-[#202124] font-semibold self-start sm:self-auto">
                 CLOSED ARCHIVE • INACTIVE
               </span>
             </div>
-            <p className="text-[11px] text-[#62666B] font-normal leading-relaxed">
+            <p className="text-[11px] text-[#62666B] font-normal leading-relaxed relative z-10">
               Note: This client engagement was concluded and closed. 2ND COLLEGE focuses on proprietary software systems, creative technology, and digital learning experiences.
             </p>
           </div>

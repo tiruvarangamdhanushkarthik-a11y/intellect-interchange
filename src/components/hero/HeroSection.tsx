@@ -80,43 +80,43 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
         <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => onNavigate('founder')}
-            className="studio-pill px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 group cursor-pointer border border-[#A9C8DA]/60 hover:border-[#D66A36] transition-all bg-white/90 shadow-xs"
+            className="liquid-glass-pill px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 group cursor-pointer transition-all shadow-xs"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#D66A36] transition-transform group-hover:scale-110" />
-            <span className="text-xs font-mono tracking-wider text-[#202124] group-hover:text-[#D66A36] uppercase font-semibold">
+            <Sparkles className="w-3.5 h-3.5 text-[#D66A36] transition-transform group-hover:scale-110 relative z-10" />
+            <span className="text-xs font-mono tracking-wider text-[#202124] group-hover:text-[#D66A36] uppercase font-semibold relative z-10">
               The Founder
             </span>
           </button>
 
           <button
             onClick={() => onNavigate('projects')}
-            className="studio-pill px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 group cursor-pointer border border-[#A9C8DA]/60 hover:border-[#D66A36] transition-all bg-white/90 shadow-xs"
+            className="liquid-glass-pill px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 group cursor-pointer transition-all shadow-xs"
           >
-            <Compass className="w-3.5 h-3.5 text-[#62666B] transition-transform group-hover:scale-110 group-hover:text-[#D66A36]" />
-            <span className="text-xs font-mono tracking-wider text-[#202124] group-hover:text-[#D66A36] uppercase font-semibold">
+            <Compass className="w-3.5 h-3.5 text-[#62666B] transition-transform group-hover:scale-110 group-hover:text-[#D66A36] relative z-10" />
+            <span className="text-xs font-mono tracking-wider text-[#202124] group-hover:text-[#D66A36] uppercase font-semibold relative z-10">
               Our Projects
             </span>
           </button>
 
           <button
             onClick={() => onNavigate('journal')}
-            className="studio-pill px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 group cursor-pointer border border-[#A9C8DA]/60 hover:border-[#D66A36] transition-all bg-white/90 shadow-xs"
+            className="liquid-glass-pill px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 group cursor-pointer transition-all shadow-xs"
           >
-            <BookOpen className="w-3.5 h-3.5 text-[#D66A36] transition-transform group-hover:scale-110" />
-            <span className="text-xs font-mono tracking-wider text-[#202124] group-hover:text-[#D66A36] uppercase font-semibold">
+            <BookOpen className="w-3.5 h-3.5 text-[#D66A36] transition-transform group-hover:scale-110 relative z-10" />
+            <span className="text-xs font-mono tracking-wider text-[#202124] group-hover:text-[#D66A36] uppercase font-semibold relative z-10">
               The Journal
             </span>
           </button>
 
           <button
             onClick={handleJoinCommunity}
-            className="studio-pill px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 group cursor-pointer border border-[#A9C8DA]/60 hover:border-[#D66A36] transition-all bg-white/90 shadow-xs"
+            className="liquid-glass-pill px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 group cursor-pointer transition-all shadow-xs"
           >
-            <Users className="w-3.5 h-3.5 text-[#D66A36] transition-transform group-hover:scale-110" />
-            <span className="text-xs font-mono tracking-wider text-[#202124] group-hover:text-[#D66A36] uppercase font-semibold">
+            <Users className="w-3.5 h-3.5 text-[#D66A36] transition-transform group-hover:scale-110 relative z-10" />
+            <span className="text-xs font-mono tracking-wider text-[#202124] group-hover:text-[#D66A36] uppercase font-semibold relative z-10">
               Join Community
             </span>
-            <ExternalLink className="w-3 h-3 text-[#62666B] opacity-60 group-hover:opacity-100" />
+            <ExternalLink className="w-3 h-3 text-[#62666B] opacity-60 group-hover:opacity-100 relative z-10" />
           </button>
         </div>
 

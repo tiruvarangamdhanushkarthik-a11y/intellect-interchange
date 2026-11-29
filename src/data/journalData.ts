@@ -1,4 +1,4 @@
-export type JournalEntryType = 'article' | 'video' | 'announcement';
+export type JournalEntryType = 'article' | 'announcement';
 
 export interface JournalEntry {
   id: string;
@@ -12,7 +12,6 @@ export interface JournalEntry {
   publishedAt: string;
   readTime: string;
   featured?: boolean;
-  youtubeUrl?: string;
   author: {
     name: string;
     role: string;
@@ -76,25 +75,27 @@ Developed independently at 2ND COLLEGE.`,
   },
   {
     id: 'dispatch-03',
-    title: '2ND COLLEGE Broadcast: First-Principles Engineering & Sovereign Tech',
-    slug: 'first-principles-engineering-broadcast',
-    type: 'video',
+    title: 'First-Principles Engineering & Sovereign Tech',
+    slug: 'first-principles-engineering-and-sovereign-tech',
+    type: 'article',
     summary:
-      'A deep-dive video dialogue examining how independent creators can design autonomous intelligence tools from scratch without relying on closed institutional platforms.',
-    content: `Watch our full deep-dive session exploring the philosophy and technological architecture behind 2ND COLLEGE.
+      'A deep-dive dispatch examining how independent creators can design autonomous intelligence tools from scratch without relying on closed institutional platforms.',
+    content: `True independence begins with the ability to build foundational systems from scratch.
 
-We discuss:
-1. Why standardized curricula create intellectual bottlenecks.
-2. The software architecture of StudyMate AI and L.U.C.A.S.
-3. How to build an independent creative company focused on ideas that matter.
+When builders rely entirely on pre-packaged abstractions, they inherit all the systemic limitations, hidden guardrails, and algorithmic dependencies embedded within those systems.
 
-Subscribe to **@dhanushkarthik-2ndcollege** on YouTube for upcoming visual essays and code walkthroughs.`,
-    category: 'Media',
-    tags: ['YouTube', 'Video Essays', 'Dispatches'],
+### Building Sovereign Software
+At 2ND COLLEGE, we focus on engineering sovereign technology:
+1. Understanding underlying computing substrates and runtime mechanics.
+2. Developing purpose-built autonomous intelligence tools like StudyMate AI and L.U.C.A.S.
+3. Cultivating the mental discipline required to question conventional technical consensus.
+
+By stripping problems down to first principles, we build software that is durable, transparent, and completely aligned with human intellect.`,
+    category: 'Engineering',
+    tags: ['First Principles', 'Sovereign Tech', 'Engineering'],
     publishedAt: '2026-11-27',
-    readTime: '15 min watch',
+    readTime: '5 min read',
     featured: false,
-    youtubeUrl: 'https://www.youtube.com/@dhanushkarthik-2ndcollege',
     author: {
       name: 'T. Dhanush Karthik',
       role: 'Founder, 2ND COLLEGE',
@@ -124,7 +125,7 @@ At 2ND COLLEGE, every theoretical concept must culminate in a working artifact. 
   },
 ];
 
-const STORAGE_KEY = '2ndcollege_journal_entries_v1';
+const STORAGE_KEY = '2ndcollege_journal_entries_v2';
 
 export const getStoredJournalEntries = (): JournalEntry[] => {
   if (typeof window === 'undefined') return INITIAL_JOURNAL_ENTRIES;

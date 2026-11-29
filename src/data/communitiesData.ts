@@ -6,7 +6,7 @@ export interface CommunityItem {
   description: string;
   iconName: string;
   color: string;
-  coords: [number, number, number]; // 3D orbital coordinates around Intellect Core
+  coords: [number, number, number]; // 3D coordinates
   status: 'active' | 'coming_soon';
   inviteUrl?: string;
   topics: string[];

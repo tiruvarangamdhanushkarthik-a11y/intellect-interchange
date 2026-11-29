@@ -1,18 +1,15 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { 
   BookOpen, 
-  Video, 
   Bell, 
   Search, 
   Plus, 
   Edit3, 
   Trash2, 
   X, 
-  ExternalLink, 
   Calendar, 
   Clock, 
   Tag, 
-  Play, 
   Sparkles,
   ChevronRight,
   RotateCcw
@@ -26,13 +23,6 @@ import {
   getStoredJournalEntries, 
   saveJournalEntries 
 } from '../../data/journalData';
-
-// Helper to extract YouTube embed URL if valid video ID exists
-const getYouTubeEmbedUrl = (url?: string): string | null => {
-  if (!url) return null;
-  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
-  return match ? `https://www.youtube.com/embed/${match[1]}` : null;
-};
 
 export const JournalSection: React.FC = () => {
   const [entries, setEntries] = useState<JournalEntry[]>([]);
@@ -53,7 +43,6 @@ export const JournalSection: React.FC = () => {
   const [formReadTime, setFormReadTime] = useState('4 min read');
   const [formSummary, setFormSummary] = useState('');
   const [formContent, setFormContent] = useState('');
-  const [formYoutubeUrl, setFormYoutubeUrl] = useState('');
   const [formFeatured, setFormFeatured] = useState(false);
 
   // Load from local storage
@@ -94,7 +83,6 @@ export const JournalSection: React.FC = () => {
     setFormReadTime('4 min read');
     setFormSummary('');
     setFormContent('');
-    setFormYoutubeUrl('');
     setFormFeatured(false);
     setIsEditorOpen(true);
   };
@@ -109,7 +97,6 @@ export const JournalSection: React.FC = () => {
     setFormReadTime(entry.readTime);
     setFormSummary(entry.summary);
     setFormContent(entry.content);
-    setFormYoutubeUrl(entry.youtubeUrl || '');
     setFormFeatured(!!entry.featured);
     setIsEditorOpen(true);
   };
@@ -137,7 +124,6 @@ export const JournalSection: React.FC = () => {
               readTime: formReadTime,
               summary: formSummary,
               content: formContent,
-              youtubeUrl: formYoutubeUrl || undefined,
               featured: formFeatured,
             }
           : item
@@ -157,7 +143,6 @@ export const JournalSection: React.FC = () => {
         readTime: formReadTime,
         summary: formSummary,
         content: formContent || formSummary,
-        youtubeUrl: formYoutubeUrl || undefined,
         featured: formFeatured,
         author: {
           name: 'T. Dhanush Karthik',
@@ -211,7 +196,7 @@ export const JournalSection: React.FC = () => {
             2ND COLLEGE JOURNAL.
           </h2>
           <p className="text-xs sm:text-sm font-mono text-[#62666B] tracking-wider mt-1.5">
-            DAILY ARTICLES, VIDEO ESSAYS, ANNOUNCEMENTS & THOUGHT LEADERSHIP
+            ARTICLES, ESSAYS, ANNOUNCEMENTS & THOUGHT LEADERSHIP
           </p>
         </div>
 
@@ -228,26 +213,26 @@ export const JournalSection: React.FC = () => {
 
           <button
             onClick={handleOpenNewEntry}
-            className="btn-studio-primary text-xs px-4 py-2.5 flex items-center gap-2 cursor-pointer shadow-sm"
+            className="liquid-btn-primary text-xs px-4 py-2.5 flex items-center gap-2 cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 text-white" />
             <span>Publish Entry</span>
           </button>
         </div>
       </div>
 
-      {/* Filter and Search Bar Container (iOS Glass Panel) */}
-      <div className="bg-white/70 backdrop-blur-xl rounded-2xl p-4 sm:p-5 border border-[#A9C8DA]/50 mb-10 shadow-[0_8px_30px_rgba(32,33,36,0.04)] space-y-4">
-        <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+      {/* Filter and Search Bar Container (Liquid Glass Panel) */}
+      <div className="liquid-glass-panel rounded-2xl p-4 sm:p-5 border-white/70 mb-10 shadow-[0_12px_36px_rgba(32,33,36,0.04)] space-y-4">
+        <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between relative z-10">
           {/* Search Input */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#62666B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#62666B] absolute left-3.5 top-1/2 -translate-y-1/2 z-20" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search articles, videos, topics or keywords..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-white/80 border border-[#A9C8DA]/60 text-xs text-[#202124] placeholder-[#8E9297] focus:outline-none focus:border-[#D66A36] transition-colors"
+              placeholder="Search articles, essays, topics or keywords..."
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/40 backdrop-blur-md border border-white/70 text-xs text-[#202124] placeholder-[#8E9297] focus:outline-none focus:border-[#D66A36] focus:bg-white/60 transition-all shadow-[inset_0_1px_2px_rgba(32,33,36,0.04)]"
             />
           </div>
 
@@ -256,7 +241,6 @@ export const JournalSection: React.FC = () => {
             {[
               { id: 'all', label: 'All Dispatches' },
               { id: 'article', label: 'Articles', icon: BookOpen },
-              { id: 'video', label: 'Videos', icon: Video },
               { id: 'announcement', label: 'Announcements', icon: Bell },
             ].map((t) => {
               const Icon = t.icon;
@@ -267,8 +251,8 @@ export const JournalSection: React.FC = () => {
                   onClick={() => setSelectedType(t.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
                     isSelected
-                      ? 'bg-[#D66A36] text-white font-semibold shadow-xs'
-                      : 'bg-[#A9C8DA]/20 text-[#62666B] hover:text-[#202124] hover:bg-[#A9C8DA]/35'
+                      ? 'liquid-btn-primary text-white font-semibold shadow-xs'
+                      : 'bg-white/40 text-[#62666B] hover:text-[#202124] hover:bg-white/70 border border-white/60'
                   }`}
                 >
                   {Icon && <Icon className="w-3.5 h-3.5" />}
@@ -280,7 +264,7 @@ export const JournalSection: React.FC = () => {
         </div>
 
         {/* Category Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#A9C8DA]/30 text-xs">
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#A9C8DA]/30 text-xs relative z-10">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#62666B] font-semibold">
             Category:
           </span>
@@ -290,8 +274,8 @@ export const JournalSection: React.FC = () => {
               onClick={() => setSelectedCategory(cat)}
               className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono transition-colors cursor-pointer capitalize ${
                 selectedCategory === cat
-                  ? 'bg-[#A9C8DA]/40 text-[#202124] font-bold border border-[#A9C8DA]/80'
-                  : 'bg-white/60 text-[#62666B] hover:text-[#202124] border border-[#A9C8DA]/40'
+                  ? 'bg-[#A9C8DA]/40 text-[#202124] font-bold border border-white/80 shadow-xs'
+                  : 'bg-white/40 text-[#62666B] hover:text-[#202124] border border-white/50'
               }`}
             >
               {cat === 'all' ? 'All Categories' : cat}
@@ -300,9 +284,9 @@ export const JournalSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Grid of Journal Cards (iOS Glass Cards) */}
+      {/* Grid of Journal Cards (Liquid Glass Cards) */}
       {filteredEntries.length === 0 ? (
-        <div className="bg-white/60 backdrop-blur-xl rounded-2xl p-12 text-center border border-[#A9C8DA]/50 space-y-3">
+        <div className="liquid-glass-subtle rounded-2xl p-12 text-center border border-white/60 space-y-3">
           <p className="text-sm text-[#62666B] font-mono">
             No journal entries match your search criteria.
           </p>
@@ -320,31 +304,26 @@ export const JournalSection: React.FC = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredEntries.map((entry) => {
-            const isVideo = entry.type === 'video';
             const isAnnouncement = entry.type === 'announcement';
 
             return (
               <article
                 key={entry.id}
-                className={`bg-white/70 backdrop-blur-xl rounded-2xl p-6 border border-[#A9C8DA]/50 hover:border-[#D66A36]/70 hover:bg-white/85 transition-all duration-300 flex flex-col justify-between group shadow-[0_8px_30px_rgba(32,33,36,0.04)] hover:shadow-md relative overflow-hidden ${
-                  entry.featured ? 'ring-1 ring-[#D66A36]/30' : ''
+                className={`liquid-glass-card rounded-2xl p-6 border-white/70 hover:border-[#D66A36]/60 transition-all duration-300 flex flex-col justify-between group shadow-[0_10px_30px_rgba(32,33,36,0.04)] relative overflow-hidden ${
+                  entry.featured ? 'ring-1 ring-[#D66A36]/40' : ''
                 }`}
               >
                 {/* Top Metabar */}
-                <div>
+                <div className="relative z-10">
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span
                       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase border ${
                         isAnnouncement
                           ? 'border-[#D66A36]/40 bg-[#D66A36]/10 text-[#D66A36]'
-                          : isVideo
-                          ? 'border-red-500/30 bg-red-500/10 text-red-600'
-                          : 'border-[#A9C8DA]/70 bg-[#A9C8DA]/25 text-[#202124]'
+                          : 'border-white/70 bg-white/40 text-[#202124]'
                       }`}
                     >
-                      {isAnnouncement && <Bell className="w-3 h-3" />}
-                      {isVideo && <Play className="w-3 h-3 fill-current" />}
-                      {!isAnnouncement && !isVideo && <BookOpen className="w-3 h-3" />}
+                      {isAnnouncement ? <Bell className="w-3 h-3" /> : <BookOpen className="w-3 h-3" />}
                       <span>{entry.type}</span>
                     </span>
 
@@ -366,12 +345,12 @@ export const JournalSection: React.FC = () => {
                 </div>
 
                 {/* Footer Metadata & Action Buttons */}
-                <div className="pt-4 border-t border-[#A9C8DA]/30 space-y-3">
+                <div className="pt-4 border-t border-[#A9C8DA]/30 space-y-3 relative z-10">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {entry.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 rounded-md bg-[#A9C8DA]/15 text-[9px] font-mono text-[#62666B] flex items-center gap-1"
+                        className="px-2 py-0.5 rounded-md bg-white/40 border border-white/60 text-[9px] font-mono text-[#62666B] flex items-center gap-1 shadow-xs"
                       >
                         <Tag className="w-2.5 h-2.5 opacity-60" />
                         <span>{tag}</span>
@@ -388,7 +367,7 @@ export const JournalSection: React.FC = () => {
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => handleOpenEditEntry(entry)}
-                        className="p-1.5 rounded-lg text-[#62666B] hover:text-[#202124] hover:bg-[#A9C8DA]/20 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-[#62666B] hover:text-[#202124] hover:bg-white/50 transition-colors cursor-pointer"
                         title="Edit Dispatch"
                         aria-label="Edit Dispatch"
                       >
@@ -397,9 +376,9 @@ export const JournalSection: React.FC = () => {
 
                       <button
                         onClick={() => setActiveReadingEntry(entry)}
-                        className="btn-studio-secondary text-[11px] px-3 py-1 flex items-center gap-1 cursor-pointer"
+                        className="liquid-btn-secondary text-[11px] px-3.5 py-1 flex items-center gap-1 cursor-pointer"
                       >
-                        <span>{isVideo ? 'Watch' : 'Read'}</span>
+                        <span>Read</span>
                         <ChevronRight className="w-3 h-3 text-[#D66A36]" />
                       </button>
                     </div>
@@ -411,12 +390,12 @@ export const JournalSection: React.FC = () => {
         </div>
       )}
 
-      {/* Reader Modal (Full Article / Video Playback) */}
+      {/* Reader Modal (Full Article View) */}
       {activeReadingEntry && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-white/90 backdrop-blur-2xl rounded-3xl p-6 sm:p-10 max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-[#A9C8DA]/70 shadow-2xl space-y-6 relative">
+          <div className="liquid-glass-panel rounded-3xl p-6 sm:p-10 max-w-3xl w-full max-h-[90vh] overflow-y-auto border-white/80 shadow-2xl space-y-6 relative">
             {/* Modal Header */}
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#A9C8DA]/40">
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#A9C8DA]/40 relative z-10">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-full bg-[#D66A36]/15 border border-[#D66A36]/30 text-[10px] font-mono text-[#D66A36] uppercase font-bold">
@@ -436,64 +415,25 @@ export const JournalSection: React.FC = () => {
 
               <button
                 onClick={() => setActiveReadingEntry(null)}
-                className="p-2 rounded-full bg-white/80 border border-[#A9C8DA]/60 hover:border-[#D66A36] text-[#202124] cursor-pointer"
+                className="p-2 rounded-full liquid-glass-pill border-white/70 hover:border-[#D66A36] text-[#202124] cursor-pointer"
                 aria-label="Close reader"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Embedded Video Player if YouTube link is present */}
-            {activeReadingEntry.type === 'video' && (
-              <div className="space-y-3">
-                {getYouTubeEmbedUrl(activeReadingEntry.youtubeUrl) ? (
-                  <div className="aspect-video w-full rounded-2xl overflow-hidden border border-[#A9C8DA]/60 bg-black">
-                    <iframe
-                      src={getYouTubeEmbedUrl(activeReadingEntry.youtubeUrl)!}
-                      title={activeReadingEntry.title}
-                      className="w-full h-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                ) : (
-                  <div className="p-4 rounded-xl bg-[#A9C8DA]/20 border border-[#A9C8DA]/50 flex items-center justify-between">
-                    <div>
-                      <p className="text-xs font-mono text-[#202124] font-semibold">
-                        Official YouTube Broadcast
-                      </p>
-                      <p className="text-[11px] text-[#62666B]">
-                        Watch on the official 2ND COLLEGE channel: @dhanushkarthik-2ndcollege
-                      </p>
-                    </div>
-                    {activeReadingEntry.youtubeUrl && (
-                      <a
-                        href={activeReadingEntry.youtubeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-studio-primary text-xs px-3.5 py-1.5 flex items-center gap-1.5"
-                      >
-                        <span>Open Video</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
-
             {/* Article / Essay Content */}
-            <div className="text-sm sm:text-base text-[#202124] leading-relaxed space-y-4 whitespace-pre-line font-normal">
+            <div className="text-sm sm:text-base text-[#202124] leading-relaxed space-y-4 whitespace-pre-line font-normal relative z-10">
               {activeReadingEntry.content}
             </div>
 
             {/* Tags & Footer */}
-            <div className="pt-6 border-t border-[#A9C8DA]/40 flex flex-wrap items-center justify-between gap-4">
+            <div className="pt-6 border-t border-[#A9C8DA]/40 flex flex-wrap items-center justify-between gap-4 relative z-10">
               <div className="flex flex-wrap gap-2">
                 {activeReadingEntry.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-lg bg-[#A9C8DA]/20 border border-[#A9C8DA]/40 text-xs font-mono text-[#202124]"
+                    className="px-2.5 py-1 rounded-lg bg-white/40 border border-white/60 text-xs font-mono text-[#202124]"
                   >
                     #{tag}
                   </span>
@@ -502,7 +442,7 @@ export const JournalSection: React.FC = () => {
 
               <button
                 onClick={() => setActiveReadingEntry(null)}
-                className="btn-studio-secondary text-xs px-4 py-2 cursor-pointer"
+                className="liquid-btn-secondary text-xs px-4 py-2 cursor-pointer"
               >
                 Close Dispatch
               </button>
@@ -514,8 +454,8 @@ export const JournalSection: React.FC = () => {
       {/* Content Management Modal (Publish / Edit Dispatches) */}
       {isEditorOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-white/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[92vh] overflow-y-auto border border-[#A9C8DA]/70 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[#A9C8DA]/40">
+          <div className="liquid-glass-panel rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[92vh] overflow-y-auto border-white/85 shadow-2xl space-y-5 relative">
+            <div className="flex items-center justify-between pb-3 border-b border-[#A9C8DA]/40 relative z-10">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#D66A36]" />
                 <h3 className="text-lg font-bold text-[#202124] font-display">
@@ -524,13 +464,13 @@ export const JournalSection: React.FC = () => {
               </div>
               <button
                 onClick={() => setIsEditorOpen(false)}
-                className="p-1.5 rounded-full hover:bg-slate-100 text-[#62666B] hover:text-[#202124]"
+                className="p-1.5 rounded-full liquid-glass-pill border-white/60 text-[#62666B] hover:text-[#202124]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveEntry} className="space-y-4 text-xs font-mono">
+            <form onSubmit={handleSaveEntry} className="space-y-4 text-xs font-mono relative z-10">
               <div>
                 <label className="block text-[#62666B] mb-1 font-semibold uppercase">
                   Title
@@ -556,7 +496,6 @@ export const JournalSection: React.FC = () => {
                     className="w-full px-3 py-2 rounded-xl bg-white border border-[#A9C8DA]/70 text-[#202124] focus:outline-none focus:border-[#D66A36]"
                   >
                     <option value="article">Article</option>
-                    <option value="video">Video</option>
                     <option value="announcement">Announcement</option>
                   </select>
                 </div>
@@ -577,7 +516,7 @@ export const JournalSection: React.FC = () => {
 
                 <div>
                   <label className="block text-[#62666B] mb-1 font-semibold uppercase">
-                    Read / Watch Time
+                    Read Time
                   </label>
                   <input
                     type="text"
@@ -602,21 +541,6 @@ export const JournalSection: React.FC = () => {
                 />
               </div>
 
-              {formType === 'video' && (
-                <div>
-                  <label className="block text-[#62666B] mb-1 font-semibold uppercase">
-                    YouTube URL or ID
-                  </label>
-                  <input
-                    type="text"
-                    value={formYoutubeUrl}
-                    onChange={(e) => setFormYoutubeUrl(e.target.value)}
-                    placeholder="https://www.youtube.com/watch?v=... or @channel"
-                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#A9C8DA]/70 text-[#202124] focus:outline-none focus:border-[#D66A36]"
-                  />
-                </div>
-              )}
-
               <div>
                 <label className="block text-[#62666B] mb-1 font-semibold uppercase">
                   Summary / Excerpt
@@ -639,7 +563,7 @@ export const JournalSection: React.FC = () => {
                   rows={6}
                   value={formContent}
                   onChange={(e) => setFormContent(e.target.value)}
-                  placeholder="Detailed article body, commentary, or video transcript..."
+                  placeholder="Detailed article body, commentary, or essay..."
                   className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#A9C8DA]/70 text-[#202124] focus:outline-none focus:border-[#D66A36]"
                 />
               </div>
@@ -679,7 +603,7 @@ export const JournalSection: React.FC = () => {
                   </button>
                   <button
                     type="submit"
-                    className="btn-studio-primary text-xs px-5 py-2"
+                    className="liquid-btn-primary text-xs px-5 py-2"
                   >
                     {editingEntry ? 'Update Dispatch' : 'Publish Now'}
                   </button>
