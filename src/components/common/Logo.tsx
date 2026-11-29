@@ -43,7 +43,7 @@ export const SecondCollegeLogo: React.FC<LogoProps> = ({
           <img
             src="/assets/Bold 2ND Graduation Logo.png"
             alt="2ND COLLEGE Official Logo"
-            className="w-full h-full object-contain"
+            className="w-full h-full object-contain scale-[1.55] transition-transform"
             onError={() => setImageError(true)}
           />
         ) : (
