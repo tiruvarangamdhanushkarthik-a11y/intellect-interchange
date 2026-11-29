@@ -9,33 +9,33 @@ export const FounderSection: React.FC = () => {
       className="relative w-full py-28 px-4 sm:px-8 max-w-7xl mx-auto z-10"
     >
       {/* Editorial Section Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-16 pb-6 border-b border-white/[0.08]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-16 pb-6 border-b border-[#A9C8DA]/40">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-white/70" />
-            <span className="text-[11px] font-mono tracking-[0.25em] text-[#9CA3AF] uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D66A36]" />
+            <span className="text-[11px] font-mono tracking-[0.25em] text-[#62666B] uppercase font-semibold">
               LEADERSHIP & CREATIVE DIRECTION
             </span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-display text-[#F5F5F5]">
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-display text-[#202124]">
             THE FOUNDER.
           </h2>
         </div>
 
-        <span className="text-xs font-mono text-[#9CA3AF] tracking-wider">
+        <span className="text-xs font-mono text-[#62666B] tracking-wider font-medium">
           ARCHITECTING REAL SYSTEMS & DIGITAL EXPERIENCES
         </span>
       </div>
 
       {/* Main Asymmetric Editorial Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Left Column: Authentic Founder Portrait in Frosted Glass Frame */}
+        {/* Left Column: Authentic Founder Portrait in Ice Blue Frame */}
         <div className="lg:col-span-5 relative group">
-          <div className="studio-card rounded-2xl p-2.5 sm:p-3 relative overflow-hidden transition-all duration-500 hover:border-white/20">
-            {/* Ambient Subtle Glow Behind Image */}
-            <div className="absolute -inset-1 bg-gradient-to-tr from-white/10 via-transparent to-white/5 rounded-2xl blur-xl opacity-40 group-hover:opacity-70 transition-opacity" />
+          <div className="bg-white rounded-2xl p-2.5 sm:p-3 relative overflow-hidden border border-[#A9C8DA]/60 shadow-sm transition-all duration-500 hover:border-[#D66A36]/60">
+            {/* Ambient Ice Blue Background Accent */}
+            <div className="absolute -inset-1 bg-gradient-to-tr from-[#A9C8DA]/30 via-transparent to-[#D66A36]/10 rounded-2xl blur-xl opacity-60 group-hover:opacity-90 transition-opacity" />
 
-            <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#12141A] border border-white/10">
+            <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#F3F3F1] border border-[#A9C8DA]/40">
               <img
                 src={founderImage}
                 alt="T. Dhanush Karthik - Founder of 2ND COLLEGE"
@@ -43,19 +43,19 @@ export const FounderSection: React.FC = () => {
                 loading="lazy"
               />
 
-              {/* Frosted Identity Tag Overlay */}
-              <div className="absolute bottom-3 left-3 right-3 p-3.5 rounded-lg studio-panel border border-white/15 backdrop-blur-md">
+              {/* Identity Tag Overlay */}
+              <div className="absolute bottom-3 left-3 right-3 p-3.5 rounded-lg bg-white/95 border border-[#A9C8DA]/60 backdrop-blur-md shadow-sm">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-sm font-bold tracking-tight text-[#F5F5F5] font-display">
+                    <h3 className="text-sm font-bold tracking-tight text-[#202124] font-display">
                       T. DHANUSH KARTHIK
                     </h3>
-                    <p className="text-[10px] font-mono tracking-wider text-[#9CA3AF] uppercase">
+                    <p className="text-[10px] font-mono tracking-wider text-[#D66A36] uppercase font-bold">
                       FOUNDER & CREATIVE TECHNOLOGIST
                     </p>
                   </div>
-                  <div className="w-7 h-7 rounded-full bg-[#12141A] border border-white/10 flex items-center justify-center">
-                    <Terminal className="w-3.5 h-3.5 text-white/80" />
+                  <div className="w-7 h-7 rounded-full bg-[#A9C8DA]/25 border border-[#A9C8DA]/60 flex items-center justify-center">
+                    <Terminal className="w-3.5 h-3.5 text-[#202124]" />
                   </div>
                 </div>
               </div>
@@ -64,19 +64,19 @@ export const FounderSection: React.FC = () => {
 
           {/* Quick Credential Highlights */}
           <div className="mt-4 grid grid-cols-2 gap-3 text-left">
-            <div className="studio-card p-3 rounded-xl border border-white/5">
-              <span className="text-[10px] font-mono tracking-widest text-[#9CA3AF] uppercase block mb-1">
+            <div className="bg-white p-3 rounded-xl border border-[#A9C8DA]/50 shadow-xs">
+              <span className="text-[10px] font-mono tracking-widest text-[#62666B] uppercase block mb-1 font-semibold">
                 DOMAIN FOCUS
               </span>
-              <span className="text-xs font-semibold text-[#F5F5F5]">
+              <span className="text-xs font-semibold text-[#202124]">
                 AI & Systems Robotics
               </span>
             </div>
-            <div className="studio-card p-3 rounded-xl border border-white/5">
-              <span className="text-[10px] font-mono tracking-widest text-[#9CA3AF] uppercase block mb-1">
-                ORIGIN
+            <div className="bg-white p-3 rounded-xl border border-[#A9C8DA]/50 shadow-xs">
+              <span className="text-[10px] font-mono tracking-widest text-[#62666B] uppercase block mb-1 font-semibold">
+                ORGANIZATION
               </span>
-              <span className="text-xs font-semibold text-[#F5F5F5]">
+              <span className="text-xs font-semibold text-[#202124]">
                 2ND COLLEGE
               </span>
             </div>
@@ -86,57 +86,57 @@ export const FounderSection: React.FC = () => {
         {/* Right Column: Editorial Biography, Vision, and Mission */}
         <div className="lg:col-span-7 space-y-6">
           {/* Main Founder Punchline Card */}
-          <div className="studio-panel p-6 sm:p-8 rounded-2xl relative border-l-2 border-l-white/60 overflow-hidden">
-            <Quote className="w-8 h-8 text-white/20 mb-3" />
-            <blockquote className="text-xl sm:text-2xl lg:text-[1.65rem] font-medium tracking-tight text-[#F5F5F5] leading-snug font-display">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl relative border-l-4 border-l-[#D66A36] border border-[#A9C8DA]/50 shadow-sm overflow-hidden">
+            <Quote className="w-8 h-8 text-[#D66A36]/30 mb-3" />
+            <blockquote className="text-xl sm:text-2xl lg:text-[1.65rem] font-medium tracking-tight text-[#202124] leading-snug font-display">
               “Think beyond books. Turn knowledge into action.”
             </blockquote>
             <div className="mt-4 flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white tracking-wider uppercase">
+              <span className="text-xs font-mono font-bold text-[#D66A36] tracking-wider uppercase">
                 T. DHANUSH KARTHIK
               </span>
-              <span className="text-xs text-[#9CA3AF]">• Founder, 2ND COLLEGE</span>
+              <span className="text-xs text-[#62666B]">• Founder, 2ND COLLEGE</span>
             </div>
           </div>
 
           {/* Biography Breakdown */}
-          <div className="studio-card p-6 sm:p-7 rounded-2xl space-y-4">
-            <h4 className="text-sm font-mono tracking-widest uppercase text-[#9CA3AF] flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-white/70" />
+          <div className="bg-white p-6 sm:p-7 rounded-2xl border border-[#A9C8DA]/50 shadow-sm space-y-4">
+            <h4 className="text-sm font-mono tracking-widest uppercase text-[#202124] flex items-center gap-2 font-bold">
+              <Cpu className="w-4 h-4 text-[#D66A36]" />
               <span>THE CREATOR'S JOURNEY</span>
             </h4>
-            <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed font-light">
-              <strong className="text-[#F5F5F5] font-medium">T. Dhanush Karthik</strong> is a systems engineer, software craftsman, and creator pioneering sovereign learning technologies. Witnessing the severe intellectual bottleneck created by standardized examinations, he established <strong className="text-[#F5F5F5] font-medium">2ND COLLEGE</strong> as an independent creative company and technological sanctuary for builders who reject artificial limits.
+            <p className="text-sm sm:text-base text-[#62666B] leading-relaxed font-normal">
+              <strong className="text-[#202124] font-medium">T. Dhanush Karthik</strong> is a systems engineer, software craftsman, and creator pioneering sovereign learning technologies. Witnessing the severe intellectual bottleneck created by standardized examinations, he established <strong className="text-[#202124] font-medium">2ND COLLEGE</strong> as an independent creative company and technological sanctuary for builders who reject artificial limits.
             </p>
-            <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed font-light">
-              Directly orchestrating projects ranging from <span className="text-[#F5F5F5] font-mono text-xs px-2 py-0.5 rounded bg-white/5 border border-white/10">StudyMate AI</span> to the <span className="text-[#F5F5F5] font-mono text-xs px-2 py-0.5 rounded bg-white/5 border border-white/10">IIRO</span> robotics framework and the <span className="text-[#F5F5F5] font-mono text-xs px-2 py-0.5 rounded bg-white/5 border border-white/10">JARVIS Mark 53</span> autonomous system, he champions a return to first-principles creation, code execution, and peer-to-peer intellect.
+            <p className="text-sm sm:text-base text-[#62666B] leading-relaxed font-normal">
+              Directly orchestrating projects ranging from <span className="text-[#202124] font-mono text-xs px-2 py-0.5 rounded bg-[#A9C8DA]/20 border border-[#A9C8DA]/50 font-medium">StudyMate AI</span> to the <span className="text-[#202124] font-mono text-xs px-2 py-0.5 rounded bg-[#A9C8DA]/20 border border-[#A9C8DA]/50 font-medium">IIRO</span> robotics framework and the <span className="text-[#202124] font-mono text-xs px-2 py-0.5 rounded bg-[#A9C8DA]/20 border border-[#A9C8DA]/50 font-medium">JARVIS Mark 53</span> autonomous system, he champions a return to first-principles creation, code execution, and peer-to-peer intellect.
             </p>
           </div>
 
           {/* Two-Column Vision and Mission Dual Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Vision Card */}
-            <div className="studio-card p-5 rounded-2xl border border-white/10 space-y-2.5">
-              <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-white/80" />
+            <div className="bg-[#A9C8DA]/20 p-5 rounded-2xl border border-[#A9C8DA]/60 space-y-2.5 shadow-xs">
+              <div className="w-8 h-8 rounded-lg bg-[#D66A36]/15 border border-[#D66A36]/30 flex items-center justify-center">
+                <Sparkles className="w-4 h-4 text-[#D66A36]" />
               </div>
-              <h5 className="text-sm font-bold tracking-tight text-[#F5F5F5] uppercase font-mono">
+              <h5 className="text-sm font-bold tracking-tight text-[#202124] uppercase font-mono">
                 THE VISION
               </h5>
-              <p className="text-xs text-[#9CA3AF] leading-relaxed font-light">
+              <p className="text-xs text-[#62666B] leading-relaxed font-normal">
                 To transform passive consumers of technology into active architects of autonomous intelligence, providing a launchpad for ideas that matter.
               </p>
             </div>
 
             {/* Mission Card */}
-            <div className="studio-card p-5 rounded-2xl border border-white/10 space-y-2.5">
-              <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center">
-                <Compass className="w-4 h-4 text-white/80" />
+            <div className="bg-[#A9C8DA]/20 p-5 rounded-2xl border border-[#A9C8DA]/60 space-y-2.5 shadow-xs">
+              <div className="w-8 h-8 rounded-lg bg-[#A9C8DA]/40 border border-[#A9C8DA]/70 flex items-center justify-center">
+                <Compass className="w-4 h-4 text-[#202124]" />
               </div>
-              <h5 className="text-sm font-bold tracking-tight text-[#F5F5F5] uppercase font-mono">
+              <h5 className="text-sm font-bold tracking-tight text-[#202124] uppercase font-mono">
                 THE MISSION
               </h5>
-              <p className="text-xs text-[#9CA3AF] leading-relaxed font-light">
+              <p className="text-xs text-[#62666B] leading-relaxed font-normal">
                 Engineering open, robust technological infrastructure that dismantles educational barriers and enables students to deploy master-grade systems.
               </p>
             </div>
@@ -145,21 +145,21 @@ export const FounderSection: React.FC = () => {
       </div>
 
       {/* 2. Compact Team Subsection Placed Immediately Below Founder */}
-      <div className="mt-16 sm:mt-20 pt-10 border-t border-white/[0.08]">
+      <div className="mt-16 sm:mt-20 pt-10 border-t border-[#A9C8DA]/40">
         {/* Subsection Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-white/70" />
-              <span className="text-[10px] font-mono tracking-[0.25em] text-[#9CA3AF] uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D66A36]" />
+              <span className="text-[10px] font-mono tracking-[0.25em] text-[#62666B] uppercase font-semibold">
                 CORE COLLECTIVE
               </span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-bold tracking-tight font-display text-[#F5F5F5]">
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight font-display text-[#202124]">
               THE PEOPLE BEHIND THE IDEAS
             </h3>
           </div>
-          <p className="text-xs font-mono text-[#9CA3AF] tracking-wider">
+          <p className="text-xs font-mono text-[#62666B] tracking-wider">
             Different strengths. One shared vision.
           </p>
         </div>
@@ -167,8 +167,8 @@ export const FounderSection: React.FC = () => {
         {/* Compact Team Member Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {/* Member 1: A. Bharath Chand */}
-          <div className="studio-card p-4 sm:p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-300 group flex items-center gap-4 sm:gap-5">
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shrink-0 border border-white/15 bg-[#12141A] shadow-inner group-hover:border-white/40 transition-colors">
+          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#A9C8DA]/50 hover:border-[#D66A36] transition-all duration-300 group flex items-center gap-4 sm:gap-5 shadow-sm">
+            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shrink-0 border-2 border-[#A9C8DA]/70 bg-[#F3F3F1] shadow-inner group-hover:border-[#D66A36] transition-colors">
               <img
                 src="/images/team/bharath-chand.png"
                 alt="A. Bharath Chand - Co-Founder"
@@ -177,18 +177,18 @@ export const FounderSection: React.FC = () => {
               />
             </div>
             <div className="space-y-1 min-w-0">
-              <h4 className="text-base sm:text-lg font-bold text-[#F5F5F5] font-display tracking-tight truncate">
+              <h4 className="text-base sm:text-lg font-bold text-[#202124] font-display tracking-tight truncate">
                 A. Bharath Chand
               </h4>
-              <p className="text-xs font-mono text-[#9CA3AF] tracking-wider uppercase">
+              <p className="text-xs font-mono text-[#D66A36] tracking-wider uppercase font-semibold">
                 Co-Founder, 2ND COLLEGE
               </p>
             </div>
           </div>
 
           {/* Member 2: V.B.N. Swamy */}
-          <div className="studio-card p-4 sm:p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-300 group flex items-center gap-4 sm:gap-5">
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shrink-0 border border-white/15 bg-[#12141A] shadow-inner group-hover:border-white/40 transition-colors">
+          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#A9C8DA]/50 hover:border-[#D66A36] transition-all duration-300 group flex items-center gap-4 sm:gap-5 shadow-sm">
+            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shrink-0 border-2 border-[#A9C8DA]/70 bg-[#F3F3F1] shadow-inner group-hover:border-[#D66A36] transition-colors">
               <img
                 src="/images/team/vbn-swamy.png"
                 alt="V.B.N. Swamy - Creative Media & Communications"
@@ -197,13 +197,13 @@ export const FounderSection: React.FC = () => {
               />
             </div>
             <div className="space-y-1 min-w-0">
-              <h4 className="text-base sm:text-lg font-bold text-[#F5F5F5] font-display tracking-tight truncate">
+              <h4 className="text-base sm:text-lg font-bold text-[#202124] font-display tracking-tight truncate">
                 V.B.N. Swamy
               </h4>
-              <p className="text-xs font-mono text-white/90 tracking-wider uppercase">
+              <p className="text-xs font-mono text-[#D66A36] tracking-wider uppercase font-semibold">
                 Creative Media & Communications
               </p>
-              <p className="text-[11px] font-mono text-[#9CA3AF] tracking-wider">
+              <p className="text-[11px] font-mono text-[#62666B] tracking-wider">
                 2ND COLLEGE
               </p>
             </div>

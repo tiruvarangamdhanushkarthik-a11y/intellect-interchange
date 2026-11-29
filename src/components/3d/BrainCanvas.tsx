@@ -302,40 +302,40 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
     container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // 2. Sculptured Studio Lighting (Neutral, refined studio illumination)
+    // 2. Sculptured Studio Lighting (Polar White, Ice Blue & subtle Burnt Orange rim)
     // Primary Sculptured Key Light
-    const keyLight = new THREE.DirectionalLight('#F8FAFC', 3.2);
+    const keyLight = new THREE.DirectionalLight('#FFFFFF', 2.8);
     keyLight.position.set(5.0, 3.2, 4.0);
     scene.add(keyLight);
 
-    // Warm-Neutral Subtle Rim Light
-    const rimLight = new THREE.PointLight('#94A3B8', 2.2, 18);
+    // Warm Burnt Orange Subtle Accent Rim Light
+    const rimLight = new THREE.PointLight('#D66A36', 1.6, 18);
     rimLight.position.set(4.5, -2.5, -2.0);
     scene.add(rimLight);
 
-    // Soft Silver Counter Light
-    const counterLight = new THREE.DirectionalLight('#E2E8F0', 2.6);
+    // Ice Blue Soft Counter Light
+    const counterLight = new THREE.DirectionalLight('#A9C8DA', 2.2);
     counterLight.position.set(-5.0, 1.8, 3.8);
     scene.add(counterLight);
 
-    // Sub-Rim Fill Light
-    const fillLight = new THREE.PointLight('#64748B', 1.8, 16);
+    // Ice Blue Sub-Rim Fill Light
+    const fillLight = new THREE.PointLight('#A9C8DA', 1.4, 16);
     fillLight.position.set(-4.0, -3.0, -2.5);
     scene.add(fillLight);
 
-    // Deep Obsidian Ambient Lighting
-    const ambientLight = new THREE.AmbientLight('#0F1117', 1.0);
+    // Soft Ambient Studio Lighting for Clean Light Background
+    const ambientLight = new THREE.AmbientLight('#F3F3F1', 1.1);
     scene.add(ambientLight);
 
     // Subtle overhead white kicker for surface specular highlights
-    const topKicker = new THREE.DirectionalLight('#FFFFFF', 1.2);
+    const topKicker = new THREE.DirectionalLight('#FFFFFF', 1.0);
     topKicker.position.set(0, 6.0, 1.0);
     scene.add(topKicker);
 
     // 3. Materials
     // Ultra-sharp Satin Physical Material with crisp specular sheen and refined clearcoat
     const brainMaterial = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#d1d5db'),
+      color: new THREE.Color('#e2e5e9'),
       roughness: 0.42,
       metalness: 0.12,
       clearcoat: 0.45,
@@ -346,7 +346,7 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
     });
 
     const stemMaterial = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#c5c8cf'),
+      color: new THREE.Color('#d8dce2'),
       roughness: 0.48,
       metalness: 0.08,
     });
@@ -391,11 +391,11 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
     const particlePositions = new Float32Array(particleCount * 3);
     const particleColors = new Float32Array(particleCount * 3);
 
-    const softWhiteCol = new THREE.Color('#FFFFFF');
-    const silverCol = new THREE.Color('#E2E8F0');
-    const slateCol = new THREE.Color('#94A3B8');
-    const mutedSlateCol = new THREE.Color('#64748B');
-    const softCoreCol = new THREE.Color('#FFFFFF');
+    // Refined 2ND COLLEGE palette: Graphite, Ice Blue, and energetic Burnt Orange sparks
+    const graphiteCol = new THREE.Color('#202124');
+    const iceBlueCol = new THREE.Color('#5B8CA6');
+    const lightIceCol = new THREE.Color('#A9C8DA');
+    const sparkOrangeCol = new THREE.Color('#D66A36');
 
     for (let i = 0; i < particleCount; i++) {
       // Pick surface point hugging cortex contour
@@ -413,15 +413,15 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
       particlePositions[i * 3 + 1] = py;
       particlePositions[i * 3 + 2] = pz;
 
-      // Refined Luminous Starlight / Silver Palette:
+      // Refined 60-30-10 synaptic palette: Ice Blue & Graphite nodes with Burnt Orange energetic sparks
       const lerpFactor = THREE.MathUtils.clamp((px + 0.8) / 1.6, 0, 1);
-      const leftColor = Math.random() > 0.35 ? silverCol : mutedSlateCol;
-      const rightColor = Math.random() > 0.35 ? softWhiteCol : slateCol;
+      const leftColor = Math.random() > 0.4 ? iceBlueCol : graphiteCol;
+      const rightColor = Math.random() > 0.35 ? lightIceCol : graphiteCol;
       const col = new THREE.Color().lerpColors(leftColor, rightColor, lerpFactor);
 
-      // Subtle core luminescence on ~5% of points, avoiding harsh white squares
-      if (Math.random() > 0.95) {
-        col.lerp(softCoreCol, 0.45);
+      // Burnt orange neural spark accents on ~12% of nodes
+      if (Math.random() > 0.88) {
+        col.lerp(sparkOrangeCol, 0.75);
       }
 
       particleColors[i * 3] = col.r;
@@ -441,7 +441,7 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
       vertexColors: true,
       transparent: true,
       opacity: 0.88,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
       depthWrite: false,
     });
 
@@ -452,8 +452,8 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
     // 6. Traveling Synaptic Impulse Pulses (smooth 16x16 spherical geometry)
     const impulseBeams: { mesh: THREE.Mesh; curve: THREE.CatmullRomCurve3; speed: number; progress: number }[] = [];
     const beamCount = isMobile ? 8 : 16;
-    const beamMatAmber = new THREE.MeshBasicMaterial({ color: '#FFFFFF' });
-    const beamMatCyan = new THREE.MeshBasicMaterial({ color: '#CBD5E1' });
+    const beamMatAmber = new THREE.MeshBasicMaterial({ color: '#D66A36' });
+    const beamMatCyan = new THREE.MeshBasicMaterial({ color: '#5B8CA6' });
     const sphereGeom = new THREE.SphereGeometry(0.024, 16, 16);
 
     for (let b = 0; b < beamCount; b++) {
@@ -650,14 +650,14 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
     >
       {/* Fallback if WebGL is unavailable */}
       {!webGLSupported && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-slate-400 bg-[#0A0B0E]">
-          <div className="w-48 h-48 rounded-full border border-white/10 flex items-center justify-center mb-4 relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-white/5 animate-pulse" />
-            <span className="font-mono text-xs uppercase tracking-widest text-[#F5F5F5] z-10">
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-[#62666B] bg-[#F3F3F1]">
+          <div className="w-48 h-48 rounded-full border border-[#A9C8DA]/60 flex items-center justify-center mb-4 relative overflow-hidden bg-white/80 shadow-sm">
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#A9C8DA]/25 to-[#D66A36]/15 animate-pulse" />
+            <span className="font-mono text-xs uppercase tracking-widest text-[#202124] font-semibold z-10">
               2ND COLLEGE CORE
             </span>
           </div>
-          <p className="text-xs text-[#9CA3AF] max-w-sm">
+          <p className="text-xs text-[#62666B] max-w-sm">
             Interactive 3D biological cortex visualizer running in standard mode.
           </p>
         </div>
