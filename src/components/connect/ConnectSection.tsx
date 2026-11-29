@@ -34,7 +34,7 @@ const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6'
 
 export const ConnectSection: React.FC = () => {
   const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@dhanushkarthik-2ndcollege';
-  const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/2ndcollege';
+  const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/2nd_college.co/';
 
   const handleOpenLink = (url: string) => {
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -60,7 +60,7 @@ export const ConnectSection: React.FC = () => {
         </div>
 
         <span className="text-xs font-mono text-[#62666B] tracking-wider font-medium">
-          ENGAGE WITH 2ND COLLEGE • CONVERSATIONS THAT MATTER
+          ENGAGE WITH 2ND COLLEGE • IDEAS. MINDS. MEANINGFUL CONVERSATIONS.
         </span>
       </div>
 
@@ -169,7 +169,7 @@ export const ConnectSection: React.FC = () => {
 
           <div className="space-y-1.5 relative z-10">
             <span className="text-[10px] font-mono tracking-widest text-[#D66A36] uppercase font-semibold">
-              INSTAGRAM • @2ndcollege
+              INSTAGRAM • @2nd_college.co
             </span>
             <h4 className="text-xl font-bold tracking-tight text-[#202124] font-display">
               2ND COLLEGE INSTAGRAM

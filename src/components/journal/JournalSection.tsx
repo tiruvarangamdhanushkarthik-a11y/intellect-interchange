@@ -50,6 +50,17 @@ export const JournalSection: React.FC = () => {
     setEntries(getStoredJournalEntries());
   }, []);
 
+  // Prevent background scrolling when reader modal or editor is open
+  useEffect(() => {
+    if (activeReadingEntry || isEditorOpen) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [activeReadingEntry, isEditorOpen]);
+
   // Filter categories dynamically
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -390,50 +401,56 @@ export const JournalSection: React.FC = () => {
         </div>
       )}
 
-      {/* Reader Modal (Full Article View) */}
+      {/* Reader Modal (Full Article View - Dark Minimal Futurism Reading Layout) */}
       {activeReadingEntry && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="liquid-glass-panel rounded-3xl p-6 sm:p-10 max-w-3xl w-full max-h-[90vh] overflow-y-auto border-white/80 shadow-2xl space-y-6 relative">
-            {/* Modal Header */}
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#A9C8DA]/40 relative z-10">
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#D66A36]/15 border border-[#D66A36]/30 text-[10px] font-mono text-[#D66A36] uppercase font-bold">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 bg-black/90 backdrop-blur-2xl animate-in fade-in duration-200"
+          onClick={() => setActiveReadingEntry(null)}
+        >
+          <div
+            className="bg-[#0D1117] text-[#F3F3F1] border border-white/20 rounded-2xl sm:rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-[0_25px_70px_rgba(0,0,0,0.95)] relative overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Sticky Header with Close Button */}
+            <div className="sticky top-0 z-20 bg-[#0D1117]/95 backdrop-blur-md px-5 sm:px-8 pt-5 sm:pt-6 pb-4 border-b border-white/10 flex items-start justify-between gap-4">
+              <div className="space-y-1.5 min-w-0 pr-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#D66A36]/20 border border-[#D66A36]/40 text-[10px] font-mono text-[#D66A36] uppercase font-bold">
                     {activeReadingEntry.category}
                   </span>
-                  <span className="text-xs font-mono text-[#62666B]">
+                  <span className="text-xs font-mono text-[#94A3B8]">
                     {activeReadingEntry.publishedAt} • {activeReadingEntry.readTime}
                   </span>
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#202124] font-display">
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white font-display leading-tight break-words">
                   {activeReadingEntry.title}
                 </h3>
-                <p className="text-xs font-mono text-[#62666B]">
-                  By {activeReadingEntry.author.name} ({activeReadingEntry.author.role})
+                <p className="text-xs font-mono text-[#94A3B8]">
+                  By <span className="text-[#F3F3F1] font-semibold">{activeReadingEntry.author.name}</span> ({activeReadingEntry.author.role})
                 </p>
               </div>
 
               <button
                 onClick={() => setActiveReadingEntry(null)}
-                className="p-2 rounded-full liquid-glass-pill border-white/70 hover:border-[#D66A36] text-[#202124] cursor-pointer"
+                className="p-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors cursor-pointer shrink-0"
                 aria-label="Close reader"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Article / Essay Content */}
-            <div className="text-sm sm:text-base text-[#202124] leading-relaxed space-y-4 whitespace-pre-line font-normal relative z-10">
+            {/* Scrollable Article Body — Pure opaque dark canvas prevents background bleed */}
+            <div className="overflow-y-auto overscroll-contain flex-1 px-5 sm:px-8 py-5 sm:py-7 space-y-4 text-sm sm:text-base text-[#CBD5E1] leading-relaxed sm:leading-loose whitespace-pre-line font-normal break-words selection:bg-[#D66A36]/30 selection:text-white">
               {activeReadingEntry.content}
             </div>
 
-            {/* Tags & Footer */}
-            <div className="pt-6 border-t border-[#A9C8DA]/40 flex flex-wrap items-center justify-between gap-4 relative z-10">
-              <div className="flex flex-wrap gap-2">
+            {/* Sticky Footer with Tags and Close Button */}
+            <div className="sticky bottom-0 z-20 bg-[#0D1117]/95 backdrop-blur-md px-5 sm:px-8 py-3.5 sm:py-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-1.5">
                 {activeReadingEntry.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-lg bg-white/40 border border-white/60 text-xs font-mono text-[#202124]"
+                    className="px-2.5 py-0.5 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-[#94A3B8]"
                   >
                     #{tag}
                   </span>
@@ -442,7 +459,7 @@ export const JournalSection: React.FC = () => {
 
               <button
                 onClick={() => setActiveReadingEntry(null)}
-                className="liquid-btn-secondary text-xs px-4 py-2 cursor-pointer"
+                className="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-semibold border border-white/15 transition-colors cursor-pointer ml-auto"
               >
                 Close Dispatch
               </button>
@@ -453,18 +470,24 @@ export const JournalSection: React.FC = () => {
 
       {/* Content Management Modal (Publish / Edit Dispatches) */}
       {isEditorOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="liquid-glass-panel rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[92vh] overflow-y-auto border-white/85 shadow-2xl space-y-5 relative">
-            <div className="flex items-center justify-between pb-3 border-b border-[#A9C8DA]/40 relative z-10">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 bg-black/90 backdrop-blur-2xl animate-in fade-in duration-200"
+          onClick={() => setIsEditorOpen(false)}
+        >
+          <div
+            className="bg-[#0D1117] text-[#F3F3F1] border border-white/20 rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-[0_25px_70px_rgba(0,0,0,0.95)] p-6 sm:p-8 space-y-5 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-white/10 relative z-10">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#D66A36]" />
-                <h3 className="text-lg font-bold text-[#202124] font-display">
+                <h3 className="text-lg font-bold text-white font-display">
                   {editingEntry ? 'Edit Dispatch' : 'Publish to 2ND COLLEGE Journal'}
                 </h3>
               </div>
               <button
                 onClick={() => setIsEditorOpen(false)}
-                className="p-1.5 rounded-full liquid-glass-pill border-white/60 text-[#62666B] hover:text-[#202124]"
+                className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -472,7 +495,7 @@ export const JournalSection: React.FC = () => {
 
             <form onSubmit={handleSaveEntry} className="space-y-4 text-xs font-mono relative z-10">
               <div>
-                <label className="block text-[#62666B] mb-1 font-semibold uppercase">
+                <label className="block text-[#94A3B8] mb-1 font-semibold uppercase">
                   Title
                 </label>
                 <input
@@ -480,20 +503,20 @@ export const JournalSection: React.FC = () => {
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
                   placeholder="e.g. Architecting Autonomous Agents with Natural Dialogue"
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#A9C8DA]/70 text-[#202124] focus:outline-none focus:border-[#D66A36]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#161B22] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-[#D66A36]"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[#62666B] mb-1 font-semibold uppercase">
+                  <label className="block text-[#94A3B8] mb-1 font-semibold uppercase">
                     Type
                   </label>
                   <select
                     value={formType}
                     onChange={(e) => setFormType(e.target.value as JournalEntryType)}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#A9C8DA]/70 text-[#202124] focus:outline-none focus:border-[#D66A36]"
+                    className="w-full px-3 py-2.5 rounded-xl bg-[#161B22] border border-white/15 text-white focus:outline-none focus:border-[#D66A36]"
                   >
                     <option value="article">Article</option>
                     <option value="announcement">Announcement</option>
@@ -501,7 +524,7 @@ export const JournalSection: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[#62666B] mb-1 font-semibold uppercase">
+                  <label className="block text-[#94A3B8] mb-1 font-semibold uppercase">
                     Category
                   </label>
                   <input
@@ -509,13 +532,13 @@ export const JournalSection: React.FC = () => {
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value)}
                     placeholder="e.g. Engineering"
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#A9C8DA]/70 text-[#202124] focus:outline-none focus:border-[#D66A36]"
+                    className="w-full px-3 py-2.5 rounded-xl bg-[#161B22] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-[#D66A36]"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[#62666B] mb-1 font-semibold uppercase">
+                  <label className="block text-[#94A3B8] mb-1 font-semibold uppercase">
                     Read Time
                   </label>
                   <input
@@ -523,13 +546,13 @@ export const JournalSection: React.FC = () => {
                     value={formReadTime}
                     onChange={(e) => setFormReadTime(e.target.value)}
                     placeholder="e.g. 5 min read"
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#A9C8DA]/70 text-[#202124] focus:outline-none focus:border-[#D66A36]"
+                    className="w-full px-3 py-2.5 rounded-xl bg-[#161B22] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-[#D66A36]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[#62666B] mb-1 font-semibold uppercase">
+                <label className="block text-[#94A3B8] mb-1 font-semibold uppercase">
                   Tags (comma separated)
                 </label>
                 <input
@@ -537,12 +560,12 @@ export const JournalSection: React.FC = () => {
                   value={formTags}
                   onChange={(e) => setFormTags(e.target.value)}
                   placeholder="e.g. First Principles, Systems, Personal AI"
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#A9C8DA]/70 text-[#202124] focus:outline-none focus:border-[#D66A36]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#161B22] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-[#D66A36]"
                 />
               </div>
 
               <div>
-                <label className="block text-[#62666B] mb-1 font-semibold uppercase">
+                <label className="block text-[#94A3B8] mb-1 font-semibold uppercase">
                   Summary / Excerpt
                 </label>
                 <textarea
@@ -550,13 +573,13 @@ export const JournalSection: React.FC = () => {
                   value={formSummary}
                   onChange={(e) => setFormSummary(e.target.value)}
                   placeholder="Short introductory summary for card view..."
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#A9C8DA]/70 text-[#202124] focus:outline-none focus:border-[#D66A36]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#161B22] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-[#D66A36]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-[#62666B] mb-1 font-semibold uppercase">
+                <label className="block text-[#94A3B8] mb-1 font-semibold uppercase">
                   Full Content / Article Body
                 </label>
                 <textarea
@@ -564,7 +587,7 @@ export const JournalSection: React.FC = () => {
                   value={formContent}
                   onChange={(e) => setFormContent(e.target.value)}
                   placeholder="Detailed article body, commentary, or essay..."
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#A9C8DA]/70 text-[#202124] focus:outline-none focus:border-[#D66A36]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#161B22] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-[#D66A36]"
                 />
               </div>
 
@@ -574,19 +597,19 @@ export const JournalSection: React.FC = () => {
                   id="featuredToggle"
                   checked={formFeatured}
                   onChange={(e) => setFormFeatured(e.target.checked)}
-                  className="rounded text-[#D66A36] focus:ring-[#D66A36]"
+                  className="rounded text-[#D66A36] focus:ring-[#D66A36] bg-[#161B22] border-white/20"
                 />
-                <label htmlFor="featuredToggle" className="text-xs text-[#202124] select-none">
+                <label htmlFor="featuredToggle" className="text-xs text-[#CBD5E1] select-none">
                   Highlight as Featured Dispatch
                 </label>
               </div>
 
-              <div className="flex items-center justify-between pt-4 border-t border-[#A9C8DA]/40">
+              <div className="flex items-center justify-between pt-4 border-t border-white/10">
                 {editingEntry ? (
                   <button
                     type="button"
                     onClick={() => handleDeleteEntry(editingEntry.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-500/10 text-red-600 hover:bg-red-500/20 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20 transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Delete</span>
@@ -597,7 +620,7 @@ export const JournalSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setIsEditorOpen(false)}
-                    className="px-4 py-2 rounded-xl border border-[#A9C8DA]/60 hover:bg-slate-100 text-[#62666B]"
+                    className="px-4 py-2 rounded-xl border border-white/15 hover:bg-white/10 text-[#94A3B8]"
                   >
                     Cancel
                   </button>

@@ -44,15 +44,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight font-display text-[#202124] leading-[1.06]">
-            IDEAS. TECHNOLOGY. <br />
+          <h1 className="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight font-display text-[#202124] leading-[1.08]">
+            IDEAS. MINDS. <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#202124] via-[#D66A36] to-[#62666B]">
-              DIGITAL EXPERIENCES.
+              MEANINGFUL CONVERSATIONS.
             </span>
           </h1>
 
           <p className="text-sm sm:text-base lg:text-lg text-[#62666B] font-normal max-w-xl leading-relaxed">
-            We are 2ND COLLEGE — an independent creative company building digital tools, autonomous software, and learning experiences. We turn ideas into reality.
+            We are 2ND COLLEGE — an independent creative company exploring ideas, minds, and meaningful conversations. We turn knowledge into action.
           </p>
 
           {/* Mobile Direct Action Buttons */}

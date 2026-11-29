@@ -1,6 +1,6 @@
 import React from 'react';
 import founderImage from '../../assets/founder.png';
-import { Sparkles, Terminal, Cpu, Compass, Quote } from 'lucide-react';
+import { Sparkles, Terminal, Cpu, Compass, Quote, BookOpen, ChevronRight } from 'lucide-react';
 
 export const FounderSection: React.FC = () => {
   return (
@@ -114,6 +114,19 @@ export const FounderSection: React.FC = () => {
               <p className="text-sm sm:text-base text-[#62666B] leading-relaxed font-normal">
                 Directly orchestrating projects ranging from <span className="text-[#202124] font-mono text-xs px-2 py-0.5 rounded bg-white/40 border border-white/60 font-medium">StudyMate AI</span> to the <span className="text-[#202124] font-mono text-xs px-2 py-0.5 rounded bg-white/40 border border-white/60 font-medium">IIRO</span> robotics framework and the <span className="text-[#202124] font-mono text-xs px-2 py-0.5 rounded bg-white/40 border border-white/60 font-medium">L.U.C.A.S</span> personal AI assistant, he champions a return to first-principles creation, code execution, and peer-to-peer intellect.
               </p>
+              <div className="pt-2">
+                <button
+                  onClick={() => {
+                    const el = document.getElementById('journal');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="liquid-btn-secondary text-xs px-4 py-2 flex items-center gap-2 cursor-pointer"
+                >
+                  <BookOpen className="w-3.5 h-3.5 text-[#D66A36]" />
+                  <span>Read Founder's Dispatches</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-[#D66A36]" />
+                </button>
+              </div>
             </div>
           </div>
 
