@@ -83,8 +83,8 @@ export const StudioEnquirySection: React.FC = () => {
                   JOIN OUR WHATSAPP COMMUNITY
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
-                  Join the Intellect Interchange community and stay connected with our conversations, 
-                  updates and upcoming podcast announcements.
+                  Join the 2ND COLLEGE community and stay connected with our conversations, 
+                  updates and upcoming project announcements.
                 </p>
               </div>
 
@@ -119,10 +119,10 @@ export const StudioEnquirySection: React.FC = () => {
                 </span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white font-display">
-                Propose a Project, Research Paper, or Podcast Dialogue
+                Propose a Project, Research Paper, or Collaboration Dialogue
               </h3>
               <p className="text-xs text-slate-400 font-light">
-                Curated by T. Dhanush Karthik and the Intellect Interchange Collective.
+                Curated by T. Dhanush Karthik and the 2ND COLLEGE Collective.
               </p>
             </div>
 
@@ -133,7 +133,7 @@ export const StudioEnquirySection: React.FC = () => {
                 </div>
                 <h4 className="text-base font-bold text-white">Enquiry Received</h4>
                 <p className="text-xs text-slate-300 max-w-md mx-auto">
-                  Thank you for reaching out to Intellect Interchange. Our studio desk will review your proposal and get in touch with you shortly.
+                  Thank you for reaching out to 2ND COLLEGE. Our studio desk will review your proposal and get in touch with you shortly.
                 </p>
                 <button
                   onClick={() => setIsSubmitted(false)}

@@ -8,7 +8,7 @@ class AmbientAudioEngine {
 
   constructor() {
     // Check localStorage preference
-    const saved = localStorage.getItem('intellect_audio_enabled');
+    const saved = localStorage.getItem('second_college_audio_enabled');
     this.isMuted = saved !== 'true';
   }
 
@@ -31,7 +31,7 @@ class AmbientAudioEngine {
     }
 
     this.isMuted = !this.isMuted;
-    localStorage.setItem('intellect_audio_enabled', (!this.isMuted).toString());
+    localStorage.setItem('second_college_audio_enabled', (!this.isMuted).toString());
 
     if (!this.isMuted) {
       this.startAmbientDrone();

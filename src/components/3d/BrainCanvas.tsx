@@ -302,33 +302,33 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
     container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // 2. Dual-Tone Cinematic Lighting (Norxy Cyberpunk Aesthetic: Amber on right, Cyan on left)
-    // Warm Amber / Orange Key Light
-    const amberKeyLight = new THREE.DirectionalLight('#F28A45', 3.4);
-    amberKeyLight.position.set(5.0, 3.2, 4.0);
-    scene.add(amberKeyLight);
+    // 2. Sculptured Studio Lighting (Neutral, refined studio illumination)
+    // Primary Sculptured Key Light
+    const keyLight = new THREE.DirectionalLight('#F8FAFC', 3.2);
+    keyLight.position.set(5.0, 3.2, 4.0);
+    scene.add(keyLight);
 
-    // Warm Orange Rim Light
-    const orangeRimLight = new THREE.PointLight('#E66A35', 2.6, 18);
-    orangeRimLight.position.set(4.5, -2.5, -2.0);
-    scene.add(orangeRimLight);
+    // Warm-Neutral Subtle Rim Light
+    const rimLight = new THREE.PointLight('#94A3B8', 2.2, 18);
+    rimLight.position.set(4.5, -2.5, -2.0);
+    scene.add(rimLight);
 
-    // Cool Cyan Counter / Accent Light
-    const cyanLight = new THREE.DirectionalLight('#31B9E8', 3.0);
-    cyanLight.position.set(-5.0, 1.8, 3.8);
-    scene.add(cyanLight);
+    // Soft Silver Counter Light
+    const counterLight = new THREE.DirectionalLight('#E2E8F0', 2.6);
+    counterLight.position.set(-5.0, 1.8, 3.8);
+    scene.add(counterLight);
 
-    // Cool Blue Sub-Rim Fill
-    const blueFillLight = new THREE.PointLight('#527DA8', 2.2, 16);
-    blueFillLight.position.set(-4.0, -3.0, -2.5);
-    scene.add(blueFillLight);
+    // Sub-Rim Fill Light
+    const fillLight = new THREE.PointLight('#64748B', 1.8, 16);
+    fillLight.position.set(-4.0, -3.0, -2.5);
+    scene.add(fillLight);
 
-    // Deep Charcoal Ambient Lighting
-    const ambientLight = new THREE.AmbientLight('#11151C', 0.95);
+    // Deep Obsidian Ambient Lighting
+    const ambientLight = new THREE.AmbientLight('#0F1117', 1.0);
     scene.add(ambientLight);
 
     // Subtle overhead white kicker for surface specular highlights
-    const topKicker = new THREE.DirectionalLight('#F5F5F5', 1.1);
+    const topKicker = new THREE.DirectionalLight('#FFFFFF', 1.2);
     topKicker.position.set(0, 6.0, 1.0);
     scene.add(topKicker);
 
@@ -391,11 +391,11 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
     const particlePositions = new Float32Array(particleCount * 3);
     const particleColors = new Float32Array(particleCount * 3);
 
-    const amberCol = new THREE.Color('#F28A45');
-    const orangeCol = new THREE.Color('#E66A35');
-    const cyanCol = new THREE.Color('#31B9E8');
-    const blueCol = new THREE.Color('#527DA8');
-    const softCoreCol = new THREE.Color('#F5F5F5');
+    const softWhiteCol = new THREE.Color('#FFFFFF');
+    const silverCol = new THREE.Color('#E2E8F0');
+    const slateCol = new THREE.Color('#94A3B8');
+    const mutedSlateCol = new THREE.Color('#64748B');
+    const softCoreCol = new THREE.Color('#FFFFFF');
 
     for (let i = 0; i < particleCount; i++) {
       // Pick surface point hugging cortex contour
@@ -413,11 +413,10 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
       particlePositions[i * 3 + 1] = py;
       particlePositions[i * 3 + 2] = pz;
 
-      // Rich Cyberpunk Dual-Tone Color Gradient:
-      // Right side -> warm amber/orange, Left side -> cyan/cool blue
+      // Refined Luminous Starlight / Silver Palette:
       const lerpFactor = THREE.MathUtils.clamp((px + 0.8) / 1.6, 0, 1);
-      const leftColor = Math.random() > 0.35 ? cyanCol : blueCol;
-      const rightColor = Math.random() > 0.35 ? amberCol : orangeCol;
+      const leftColor = Math.random() > 0.35 ? silverCol : mutedSlateCol;
+      const rightColor = Math.random() > 0.35 ? softWhiteCol : slateCol;
       const col = new THREE.Color().lerpColors(leftColor, rightColor, lerpFactor);
 
       // Subtle core luminescence on ~5% of points, avoiding harsh white squares
@@ -453,8 +452,8 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
     // 6. Traveling Synaptic Impulse Pulses (smooth 16x16 spherical geometry)
     const impulseBeams: { mesh: THREE.Mesh; curve: THREE.CatmullRomCurve3; speed: number; progress: number }[] = [];
     const beamCount = isMobile ? 8 : 16;
-    const beamMatAmber = new THREE.MeshBasicMaterial({ color: '#F28A45' });
-    const beamMatCyan = new THREE.MeshBasicMaterial({ color: '#31B9E8' });
+    const beamMatAmber = new THREE.MeshBasicMaterial({ color: '#FFFFFF' });
+    const beamMatCyan = new THREE.MeshBasicMaterial({ color: '#CBD5E1' });
     const sphereGeom = new THREE.SphereGeometry(0.024, 16, 16);
 
     for (let b = 0; b < beamCount; b++) {
@@ -646,19 +645,19 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
       onClick={onBrainClick}
       className={`relative w-full h-full cursor-grab active:cursor-grabbing select-none overflow-hidden ${className}`}
       style={{ touchAction: 'pan-y' }}
-      aria-label="Interactive 3D Realistic Cyberpunk Human Brain"
+      aria-label="Interactive 3D Biological Cortex & Neural Model - 2ND COLLEGE"
       role="img"
     >
       {/* Fallback if WebGL is unavailable */}
       {!webGLSupported && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-slate-400 bg-[#08090C]">
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-slate-400 bg-[#0A0B0E]">
           <div className="w-48 h-48 rounded-full border border-white/10 flex items-center justify-center mb-4 relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#31B9E8]/20 to-[#F28A45]/20 animate-pulse" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-white/5 animate-pulse" />
             <span className="font-mono text-xs uppercase tracking-widest text-[#F5F5F5] z-10">
-              INTELLECT CORE
+              2ND COLLEGE CORE
             </span>
           </div>
-          <p className="text-xs text-[#A8ADB7] max-w-sm">
+          <p className="text-xs text-[#9CA3AF] max-w-sm">
             Interactive 3D biological cortex visualizer running in standard mode.
           </p>
         </div>

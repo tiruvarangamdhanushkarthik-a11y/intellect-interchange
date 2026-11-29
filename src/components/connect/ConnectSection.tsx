@@ -48,9 +48,9 @@ export const ConnectSection: React.FC = () => {
       <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-14 pb-6 border-b border-white/[0.08]">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F28A45]" />
-            <span className="text-[11px] font-mono tracking-[0.25em] text-[#F28A45] uppercase">
-              COMMUNITY & SOCIAL NETWORKS
+            <span className="w-1.5 h-1.5 rounded-full bg-white/70" />
+            <span className="text-[11px] font-mono tracking-[0.25em] text-[#9CA3AF] uppercase">
+              COMMUNITY & COLLABORATION
             </span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-display text-[#F5F5F5]">
@@ -58,21 +58,21 @@ export const ConnectSection: React.FC = () => {
           </h2>
         </div>
 
-        <span className="text-xs font-mono text-[#A8ADB7] tracking-wider">
-          ENGAGE WITH THE ECOSYSTEM • CONVERSATIONS THAT CHALLENGE
+        <span className="text-xs font-mono text-[#9CA3AF] tracking-wider">
+          ENGAGE WITH 2ND COLLEGE • CONVERSATIONS THAT MATTER
         </span>
       </div>
 
       {/* Hero WhatsApp Community Card */}
-      <div className="norxy-glass-panel rounded-3xl p-8 sm:p-12 mb-8 relative overflow-hidden border border-white/15">
-        {/* Subtle dual-tone background radial illumination */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#F28A45]/15 to-transparent rounded-full blur-3xl -z-0 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-[#31B9E8]/10 to-transparent rounded-full blur-3xl -z-0 pointer-events-none" />
+      <div className="studio-panel rounded-3xl p-8 sm:p-12 mb-8 relative overflow-hidden border border-white/15">
+        {/* Subtle ambient background radial illumination */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-white/10 to-transparent rounded-full blur-3xl -z-0 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-white/5 to-transparent rounded-full blur-3xl -z-0 pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full norxy-glass border border-[#F28A45]/30 bg-[#F28A45]/10">
-            <Users className="w-3.5 h-3.5 text-[#F28A45]" />
-            <span className="text-[10px] font-mono tracking-widest text-[#F28A45] uppercase font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full studio-pill border border-white/15 bg-white/10">
+            <Users className="w-3.5 h-3.5 text-white/80" />
+            <span className="text-[10px] font-mono tracking-widest text-white/90 uppercase font-bold">
               OFFICIAL HUB
             </span>
           </div>
@@ -81,16 +81,16 @@ export const ConnectSection: React.FC = () => {
             JOIN OUR WHATSAPP COMMUNITY
           </h3>
 
-          <p className="text-sm sm:text-base text-[#A8ADB7] font-light leading-relaxed max-w-2xl">
-            Join the Intellect Interchange community and stay connected with our conversations, updates and upcoming podcast announcements.
+          <p className="text-sm sm:text-base text-[#9CA3AF] font-light leading-relaxed max-w-2xl">
+            Join the 2ND COLLEGE community to stay connected with our conversations, updates, project launches and announcements.
           </p>
 
           <div className="pt-2">
             <button
               onClick={() => handleOpenLink(OFFICIAL_WHATSAPP_COMMUNITY_URL)}
-              className="btn-norxy-primary text-xs sm:text-sm px-7 py-3 flex items-center gap-2.5 group cursor-pointer"
+              className="btn-studio-primary text-xs sm:text-sm px-7 py-3 flex items-center gap-2.5 group cursor-pointer"
             >
-              <Users className="w-4 h-4 text-[#08090C]" />
+              <Users className="w-4 h-4 text-black" />
               <span>JOIN THE COMMUNITY</span>
               <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
@@ -103,27 +103,27 @@ export const ConnectSection: React.FC = () => {
         {/* YouTube Card */}
         <div
           onClick={() => handleOpenLink(YOUTUBE_CHANNEL_URL)}
-          className="norxy-glass p-7 sm:p-8 rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-300 group cursor-pointer relative overflow-hidden"
+          className="studio-card p-7 sm:p-8 rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-300 group cursor-pointer relative overflow-hidden"
         >
           <div className="flex items-start justify-between gap-4 mb-4">
             <div className="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
               <YouTubeIcon className="w-6 h-6 text-red-500" />
             </div>
 
-            <div className="p-2 rounded-full norxy-glass text-[#A8ADB7] group-hover:text-white transition-colors">
+            <div className="p-2 rounded-full studio-pill text-[#9CA3AF] group-hover:text-white transition-colors">
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-[10px] font-mono tracking-widest text-[#A8ADB7] uppercase">
-              VIDEO BROADCASTS & PODCASTS
+            <span className="text-[10px] font-mono tracking-widest text-[#9CA3AF] uppercase">
+              VIDEO BROADCASTS & MEDIA
             </span>
             <h4 className="text-xl font-bold tracking-tight text-[#F5F5F5] font-display">
-              INTELLECT_INTERCHANGE.CO.
+              2ND COLLEGE BROADCASTS
             </h4>
-            <p className="text-xs text-[#A8ADB7] font-light leading-relaxed pt-1">
-              Deep-dive video dialogues, technology breakdowns, and long-form podcasts dissecting student realities and future engineering.
+            <p className="text-xs text-[#9CA3AF] font-light leading-relaxed pt-1">
+              Deep-dive video dialogues, technology breakdowns, and discussions exploring modern learning and autonomous engineering.
             </p>
           </div>
         </div>
@@ -131,52 +131,52 @@ export const ConnectSection: React.FC = () => {
         {/* Instagram Card */}
         <div
           onClick={() => handleOpenLink(INSTAGRAM_PROFILE_URL)}
-          className="norxy-glass p-7 sm:p-8 rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-300 group cursor-pointer relative overflow-hidden"
+          className="studio-card p-7 sm:p-8 rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-300 group cursor-pointer relative overflow-hidden"
         >
           <div className="flex items-start justify-between gap-4 mb-4">
             <div className="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
               <InstagramIcon className="w-6 h-6 text-pink-400" />
             </div>
 
-            <div className="p-2 rounded-full norxy-glass text-[#A8ADB7] group-hover:text-white transition-colors">
+            <div className="p-2 rounded-full studio-pill text-[#9CA3AF] group-hover:text-white transition-colors">
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-[10px] font-mono tracking-widest text-[#A8ADB7] uppercase">
+            <span className="text-[10px] font-mono tracking-widest text-[#9CA3AF] uppercase">
               COMMUNITY DISPATCHES
             </span>
             <h4 className="text-xl font-bold tracking-tight text-[#F5F5F5] font-display">
-              @intellect_interchange.co
+              @2ndcollege
             </h4>
-            <p className="text-xs text-[#A8ADB7] font-light leading-relaxed pt-1">
-              Short-form mental models, quote archives, backstage build clips, and community question prompts.
+            <p className="text-xs text-[#9CA3AF] font-light leading-relaxed pt-1">
+              Short-form mental models, quote archives, backstage build clips, and community discussions.
             </p>
           </div>
         </div>
       </div>
 
       {/* Direct Collaboration Inquiry Banner */}
-      <div className="norxy-glass p-6 sm:p-8 rounded-2xl border border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div className="studio-card p-6 sm:p-8 rounded-2xl border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-1">
-          <span className="text-[10px] font-mono tracking-widest text-[#31B9E8] uppercase flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>COLLABORATION & RESEARCH INQUIRIES</span>
+          <span className="text-[10px] font-mono tracking-widest text-[#9CA3AF] uppercase flex items-center gap-2">
+            <Sparkles className="w-3.5 h-3.5 text-white/70" />
+            <span>COLLABORATION & CREATIVE INQUIRIES</span>
           </span>
           <h4 className="text-base sm:text-lg font-bold text-[#F5F5F5]">
-            Interested in building systems together?
+            Interested in building ideas together?
           </h4>
-          <p className="text-xs text-[#A8ADB7] font-light">
-            We collaborate with student researchers, software developers, and independent creators worldwide.
+          <p className="text-xs text-[#9CA3AF] font-light">
+            We collaborate with creators, software developers, and forward-thinking builders worldwide.
           </p>
         </div>
 
         <button
           onClick={() => handleOpenLink(OFFICIAL_WHATSAPP_COMMUNITY_URL)}
-          className="btn-norxy-secondary text-xs px-5 py-2.5 flex items-center gap-2 cursor-pointer self-stretch sm:self-auto"
+          className="btn-studio-secondary text-xs px-5 py-2.5 flex items-center gap-2 cursor-pointer self-stretch sm:self-auto"
         >
-          <MessageSquare className="w-3.5 h-3.5 text-[#F28A45]" />
+          <MessageSquare className="w-3.5 h-3.5 text-white/80" />
           <span>Message the Studio</span>
         </button>
       </div>

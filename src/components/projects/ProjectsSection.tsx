@@ -182,9 +182,9 @@ export const ProjectsSection: React.FC = () => {
       <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-14 pb-6 border-b border-white/[0.08]">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#31B9E8]" />
-            <span className="text-[11px] font-mono tracking-[0.25em] text-[#31B9E8] uppercase">
-              SYSTEM PORTFOLIO & DEVELOPMENT ROADMAP
+            <span className="w-1.5 h-1.5 rounded-full bg-white/70" />
+            <span className="text-[11px] font-mono tracking-[0.25em] text-[#9CA3AF] uppercase">
+              SYSTEM PORTFOLIO & INITIATIVES
             </span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-display text-[#F5F5F5]">
@@ -192,8 +192,8 @@ export const ProjectsSection: React.FC = () => {
           </h2>
         </div>
 
-        <span className="text-xs font-mono text-[#A8ADB7] tracking-wider">
-          GENUINE SYSTEM PROGRESS • CONTINUOUS ITERATION
+        <span className="text-xs font-mono text-[#9CA3AF] tracking-wider">
+          ACTIVE SOFTWARE SYSTEMS ENGINEERED AT 2ND COLLEGE
         </span>
       </div>
 
@@ -210,21 +210,13 @@ export const ProjectsSection: React.FC = () => {
                 onClick={() => setSelectedProjectId(proj.id)}
                 className={`w-full text-left p-5 rounded-2xl transition-all duration-300 relative overflow-hidden group cursor-pointer ${
                   isSelected
-                    ? 'norxy-glass-panel border-white/20 shadow-[0_12px_36px_-8px_rgba(0,0,0,0.8)]'
-                    : 'norxy-glass border-white/5 hover:border-white/15'
+                    ? 'studio-panel border-white/20 shadow-[0_12px_36px_-8px_rgba(0,0,0,0.8)]'
+                    : 'studio-card border-white/5 hover:border-white/15'
                 }`}
               >
                 {/* Active Indicator Accent Line */}
                 {isSelected && (
-                  <div
-                    className={`absolute top-0 left-0 bottom-0 w-1 ${
-                      proj.statusType === 'amber'
-                        ? 'bg-[#F28A45]'
-                        : proj.statusType === 'cyan'
-                        ? 'bg-[#31B9E8]'
-                        : 'bg-[#527DA8]'
-                    }`}
-                  />
+                  <div className="absolute top-0 left-0 bottom-0 w-1 bg-white/80" />
                 )}
 
                 <div className="flex items-start justify-between gap-3 mb-2">
@@ -233,7 +225,7 @@ export const ProjectsSection: React.FC = () => {
                       className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                         isSelected
                           ? 'bg-white/10 text-[#F5F5F5]'
-                          : 'bg-white/5 text-[#A8ADB7] group-hover:text-white'
+                          : 'bg-white/5 text-[#9CA3AF] group-hover:text-white'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -242,7 +234,7 @@ export const ProjectsSection: React.FC = () => {
                       <h3 className="text-sm font-bold tracking-tight text-[#F5F5F5] font-display">
                         {proj.name}
                       </h3>
-                      <span className="text-[10px] font-mono tracking-widest text-[#A8ADB7] uppercase">
+                      <span className="text-[10px] font-mono tracking-widest text-[#9CA3AF] uppercase">
                         {proj.category}
                       </span>
                     </div>
@@ -250,18 +242,16 @@ export const ProjectsSection: React.FC = () => {
 
                   <span
                     className={`text-[9px] font-mono px-2 py-0.5 rounded-full border ${
-                      proj.statusType === 'amber'
-                        ? 'border-[#F28A45]/30 bg-[#F28A45]/10 text-[#F28A45]'
-                        : proj.statusType === 'cyan'
-                        ? 'border-[#31B9E8]/30 bg-[#31B9E8]/10 text-[#31B9E8]'
-                        : 'border-[#527DA8]/30 bg-[#527DA8]/10 text-[#527DA8]'
+                      isSelected
+                        ? 'border-white/30 bg-white/15 text-white font-medium'
+                        : 'border-white/10 bg-white/5 text-[#9CA3AF]'
                     }`}
                   >
                     {proj.status}
                   </span>
                 </div>
 
-                <p className="text-xs text-[#A8ADB7] line-clamp-2 font-light">
+                <p className="text-xs text-[#9CA3AF] line-clamp-2 font-light">
                   {proj.tagline}
                 </p>
               </button>
@@ -270,28 +260,20 @@ export const ProjectsSection: React.FC = () => {
         </div>
 
         {/* Right Detail Showcase: Active Project Overview & Timeline */}
-        <div className="lg:col-span-7 norxy-glass-panel rounded-2xl p-6 sm:p-8 space-y-7 border border-white/15">
+        <div className="lg:col-span-7 studio-panel rounded-2xl p-6 sm:p-8 space-y-7 border border-white/15">
           {/* Active Project Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
             <div>
               <div className="flex items-center gap-2 mb-1.5">
-                <span
-                  className={`w-2 h-2 rounded-full animate-pulse ${
-                    activeProject.statusType === 'amber'
-                      ? 'bg-[#F28A45]'
-                      : activeProject.statusType === 'cyan'
-                      ? 'bg-[#31B9E8]'
-                      : 'bg-[#527DA8]'
-                  }`}
-                />
-                <span className="text-[10px] font-mono tracking-widest text-[#A8ADB7] uppercase">
+                <span className="w-2 h-2 rounded-full animate-pulse bg-white/70" />
+                <span className="text-[10px] font-mono tracking-widest text-[#9CA3AF] uppercase">
                   {activeProject.status}
                 </span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F5F5F5] font-display">
                 {activeProject.name}
               </h3>
-              <p className="text-xs text-[#F28A45] font-mono mt-0.5">
+              <p className="text-xs text-[#9CA3AF] font-mono mt-0.5">
                 {activeProject.tagline}
               </p>
             </div>
@@ -300,7 +282,7 @@ export const ProjectsSection: React.FC = () => {
               {activeProject.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-[#A8ADB7]"
+                  className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-[#9CA3AF]"
                 >
                   {tech}
                 </span>
@@ -315,8 +297,8 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Development Update Timeline */}
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 text-xs font-mono tracking-wider text-[#A8ADB7] uppercase">
-              <GitBranch className="w-3.5 h-3.5 text-[#31B9E8]" />
+            <div className="flex items-center gap-2 text-xs font-mono tracking-wider text-[#9CA3AF] uppercase">
+              <GitBranch className="w-3.5 h-3.5 text-white/70" />
               <span>DEVELOPMENT UPDATES & TIMELINE</span>
             </div>
 
@@ -327,21 +309,21 @@ export const ProjectsSection: React.FC = () => {
                   <div
                     className={`absolute -left-[27px] top-1 w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center ${
                       update.completed
-                        ? 'border-[#31B9E8] bg-[#08090C]'
-                        : 'border-[#F28A45] bg-[#F28A45]/30 animate-pulse'
+                        ? 'border-white/40 bg-[#0A0B0E]'
+                        : 'border-white/80 bg-white/20 animate-pulse'
                     }`}
                   >
                     {update.completed && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#31B9E8]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-white/80" />
                     )}
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono font-bold text-[#F28A45] tracking-widest uppercase">
+                      <span className="text-[10px] font-mono font-bold text-white/90 tracking-widest uppercase">
                         {update.phase}
                       </span>
-                      <span className="text-[10px] font-mono text-[#A8ADB7]">
+                      <span className="text-[10px] font-mono text-[#9CA3AF]">
                         • {update.date}
                       </span>
                     </div>
@@ -350,7 +332,7 @@ export const ProjectsSection: React.FC = () => {
                       {update.title}
                     </h4>
 
-                    <p className="text-xs text-[#A8ADB7] font-light leading-relaxed">
+                    <p className="text-xs text-[#9CA3AF] font-light leading-relaxed">
                       {update.detail}
                     </p>
                   </div>
@@ -365,28 +347,28 @@ export const ProjectsSection: React.FC = () => {
       <div className="mt-14 pt-6 border-t border-white/[0.08]">
         <button
           onClick={() => setShowArchive(!showArchive)}
-          className="flex items-center gap-2.5 text-xs font-mono text-[#A8ADB7] hover:text-[#F5F5F5] transition-colors cursor-pointer group"
+          className="flex items-center gap-2.5 text-xs font-mono text-[#9CA3AF] hover:text-[#F5F5F5] transition-colors cursor-pointer group"
           aria-expanded={showArchive}
         >
-          <Archive className="w-3.5 h-3.5 text-[#A8ADB7] group-hover:text-[#F28A45] transition-colors" />
+          <Archive className="w-3.5 h-3.5 text-[#9CA3AF] group-hover:text-white transition-colors" />
           <span className="uppercase tracking-widest font-medium">
             Archived Systems & Historical Client Engagements
           </span>
           {showArchive ? (
-            <ChevronDown className="w-3 h-3 text-[#A8ADB7]" />
+            <ChevronDown className="w-3 h-3 text-[#9CA3AF]" />
           ) : (
-            <ChevronRight className="w-3 h-3 text-[#A8ADB7]" />
+            <ChevronRight className="w-3 h-3 text-[#9CA3AF]" />
           )}
         </button>
 
         {showArchive && (
-          <div className="mt-4 p-5 rounded-xl norxy-glass border border-white/5 space-y-3 animate-in fade-in duration-300">
+          <div className="mt-4 p-5 rounded-xl studio-card border border-white/5 space-y-3 animate-in fade-in duration-300">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/5">
               <div>
                 <h4 className="text-xs font-mono font-bold text-[#F5F5F5] uppercase">
                   PAVANPUTRA MUSCLE FACTORY
                 </h4>
-                <p className="text-[11px] text-[#A8ADB7] font-light">
+                <p className="text-[11px] text-[#9CA3AF] font-light">
                   Gymnasium brand identity and early digital presence architecture.
                 </p>
               </div>
@@ -394,8 +376,8 @@ export const ProjectsSection: React.FC = () => {
                 CLOSED ARCHIVE • INACTIVE
               </span>
             </div>
-            <p className="text-[11px] text-[#A8ADB7]/80 font-light leading-relaxed">
-              Note: This client engagement was concluded and closed. Intellect Interchange now focuses 100% on proprietary AI systems, software robotics, and student learning ecosystems.
+            <p className="text-[11px] text-[#9CA3AF]/80 font-light leading-relaxed">
+              Note: This client engagement was concluded and closed. 2ND COLLEGE focuses on proprietary software systems, creative technology, and digital learning experiences.
             </p>
           </div>
         )}

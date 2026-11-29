@@ -61,10 +61,9 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#08090C] text-[#F5F5F5] font-sans selection:bg-[#F28A45]/30 selection:text-white overflow-x-hidden">
-      {/* Dual-Tone Ambient Background Lighting Sheens */}
-      <div className="fixed inset-0 pointer-events-none z-0 ambient-glow-amber opacity-70" />
-      <div className="fixed inset-0 pointer-events-none z-0 ambient-glow-cyan opacity-60" />
+    <div className="relative min-h-screen bg-[#0A0B0E] text-[#FFFFFF] font-sans selection:bg-white/20 selection:text-white overflow-x-hidden">
+      {/* Subtle Studio Ambient Background Lighting */}
+      <div className="fixed inset-0 pointer-events-none z-0 ambient-glow-subtle opacity-80" />
 
       {/* Persistent 3D Interactive Human Brain Layer */}
       <div className="fixed inset-0 z-0 pointer-events-auto">

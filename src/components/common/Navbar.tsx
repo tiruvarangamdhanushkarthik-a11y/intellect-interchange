@@ -61,22 +61,19 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           onClick={() => onNavigate('home')}
           className="flex items-center gap-2.5 text-left group cursor-pointer"
-          aria-label="Intellect Interchange Home"
+          aria-label="2ND COLLEGE Home"
         >
-          <div className="w-7 h-7 rounded-full bg-[#11151C] border border-white/20 flex items-center justify-center group-hover:border-[#F28A45] transition-colors relative overflow-hidden">
-            <span className="w-2 h-2 rounded-full bg-[#F28A45] animate-pulse" />
+          <div className="w-7 h-7 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center group-hover:border-white transition-colors relative overflow-hidden">
+            <span className="text-[10px] font-mono font-extrabold text-white tracking-tighter">2C</span>
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-mono tracking-[0.2em] uppercase font-bold text-[#F5F5F5] group-hover:text-white transition-colors">
-                INTELLECT INTERCHANGE
-              </span>
-              <span className="px-1.5 py-0.2 rounded bg-white/5 border border-white/10 text-[8px] font-mono text-[#31B9E8]">
-                2.0
+              <span className="text-xs font-mono tracking-[0.2em] uppercase font-bold text-white group-hover:text-white transition-colors">
+                2ND COLLEGE
               </span>
             </div>
-            <span className="text-[8px] font-mono tracking-widest text-[#A8ADB7] block -mt-0.5">
-              THINK BEYOND THE SYLLABUS
+            <span className="text-[8px] font-mono tracking-widest text-[#9CA3AF] block -mt-0.5 uppercase">
+              CREATIVE COMPANY
             </span>
           </div>
         </button>
@@ -91,8 +88,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => onNavigate(item.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-mono tracking-wider transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-white/15 text-[#F5F5F5] font-semibold border border-white/20 shadow-sm'
-                    : 'text-[#A8ADB7] hover:text-[#F5F5F5] hover:bg-white/5'
+                    ? 'bg-white/15 text-white font-semibold border border-white/25 shadow-xs'
+                    : 'text-[#9CA3AF] hover:text-white hover:bg-white/5'
                 }`}
               >
                 {item.label}
@@ -108,28 +105,28 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={handleAudioToggle}
             className={`p-2 rounded-full border transition-all cursor-pointer ${
               !isMuted
-                ? 'bg-[#F28A45]/20 border-[#F28A45]/40 text-[#F28A45]'
-                : 'bg-white/5 border-white/10 text-[#A8ADB7] hover:text-[#F5F5F5]'
+                ? 'bg-white/20 border-white/40 text-white'
+                : 'bg-white/5 border-white/10 text-[#9CA3AF] hover:text-white'
             }`}
             title={isMuted ? 'Enable subtle ambient resonance' : 'Mute ambient resonance'}
             aria-label={isMuted ? 'Enable ambient audio' : 'Mute ambient audio'}
           >
-            {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 animate-pulse" />}
+            {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
           </button>
 
           {/* Quick CTA */}
           <button
             onClick={handleJoinCommunity}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F5F5F5] text-[#08090C] hover:bg-white text-xs font-mono font-semibold tracking-wider transition-all cursor-pointer shadow-sm hover:shadow-[0_0_16px_rgba(242,138,69,0.25)]"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#0A0B0E] hover:bg-[#F3F4F6] text-xs font-mono font-semibold tracking-wider transition-all cursor-pointer shadow-xs hover:shadow-[0_0_16px_rgba(255,255,255,0.2)]"
           >
-            <span>JOIN HUB</span>
-            <ExternalLink className="w-3 h-3 text-[#08090C]" />
+            <span>COMMUNITY</span>
+            <ExternalLink className="w-3 h-3 text-[#0A0B0E]" />
           </button>
 
           {/* Mobile Menu Hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-full bg-white/5 border border-white/10 text-[#A8ADB7] hover:text-white"
+            className="md:hidden p-2 rounded-full bg-white/5 border border-white/10 text-[#9CA3AF] hover:text-white"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}

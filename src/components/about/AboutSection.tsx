@@ -65,8 +65,8 @@ export const AboutSection: React.FC = () => {
           </h2>
 
           <p className="text-base sm:text-lg text-slate-400 font-light leading-relaxed max-w-2xl mx-auto">
-            Intellect Interchange 2.0 is a premium digital experience studio and intellectual collective 
-            dedicated to returning cognitive autonomy and craftsmanship to the student mind.
+            2ND COLLEGE is an independent creative company and technology studio 
+            dedicated to turning ideas into reality, craftsmanship, and digital experiences.
           </p>
         </div>
 
