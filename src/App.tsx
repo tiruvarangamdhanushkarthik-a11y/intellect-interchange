@@ -4,6 +4,7 @@ import { Navbar } from './components/common/Navbar';
 import { HeroSection } from './components/hero/HeroSection';
 import { FounderSection } from './components/founder/FounderSection';
 import { ProjectsSection } from './components/projects/ProjectsSection';
+import { JournalSection } from './components/journal/JournalSection';
 import { ConnectSection } from './components/connect/ConnectSection';
 import { Footer } from './components/common/Footer';
 
@@ -23,7 +24,7 @@ export const App: React.FC = () => {
           setScrollProgress(progress);
 
           // Section tracking
-          const sections = ['home', 'founder', 'projects', 'connect'];
+          const sections = ['home', 'founder', 'projects', 'journal', 'connect'];
           const scrollPos = scrollY + window.innerHeight * 0.35;
 
           for (const id of sections) {
@@ -90,7 +91,10 @@ export const App: React.FC = () => {
         {/* 3. PROJECTS & DEVELOPMENT UPDATES SECTION */}
         <ProjectsSection />
 
-        {/* 4. CONNECT & COMMUNITY SECTION */}
+        {/* 4. 2ND COLLEGE JOURNAL SECTION */}
+        <JournalSection />
+
+        {/* 5. CONNECT & COMMUNITY SECTION */}
         <ConnectSection />
       </main>
 

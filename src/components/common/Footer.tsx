@@ -17,7 +17,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="border-t border-[#A9C8DA]/50 bg-white relative z-20 pt-16 pb-12 text-[#62666B]">
+    <footer className="border-t border-[#A9C8DA]/45 bg-white/80 backdrop-blur-xl relative z-20 pt-16 pb-12 text-[#62666B]">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-[#A9C8DA]/30">
           {/* Brand & Mission Statement */}
@@ -48,6 +48,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               className="text-[#62666B] hover:text-[#202124] transition-colors cursor-pointer"
             >
               Projects
+            </button>
+            <button
+              onClick={() => onNavigate('journal')}
+              className="text-[#62666B] hover:text-[#202124] transition-colors cursor-pointer"
+            >
+              Journal
             </button>
             <button
               onClick={() => onNavigate('connect')}

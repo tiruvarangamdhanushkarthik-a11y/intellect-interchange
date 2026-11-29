@@ -42,6 +42,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'home', label: 'HOME' },
     { id: 'founder', label: 'FOUNDER' },
     { id: 'projects', label: 'PROJECTS' },
+    { id: 'journal', label: 'JOURNAL' },
     { id: 'connect', label: 'CONNECT' },
   ];
 
@@ -54,8 +55,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div
         className={`max-w-6xl mx-auto rounded-full pointer-events-auto transition-all duration-300 px-4 sm:px-6 py-2.5 flex items-center justify-between ${
           scrolled
-            ? 'bg-white/95 border border-[#A9C8DA]/70 shadow-[0_8px_30px_rgba(32,33,36,0.08)] backdrop-blur-md'
-            : 'bg-white/85 border border-[#A9C8DA]/50 shadow-xs backdrop-blur-md'
+            ? 'bg-white/80 border border-[#A9C8DA]/60 shadow-[0_10px_32px_rgba(32,33,36,0.06)] backdrop-blur-2xl'
+            : 'bg-white/70 border border-[#A9C8DA]/45 shadow-[0_4px_20px_rgba(32,33,36,0.03)] backdrop-blur-xl'
         }`}
       >
         {/* Brand Logo with Official Graduation Cap & Wordmark */}

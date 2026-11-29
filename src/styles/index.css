@@ -58,42 +58,65 @@ body {
   background: #87B0C7;
 }
 
-/* 2ND COLLEGE — Clean Studio Surfaces, Cards & Panels */
+/* 2ND COLLEGE — iOS Glass Theme (Translucent Surfaces, Backdrop Blur & Subtle Inset Bevels) */
+.ios-glass-card,
 .studio-card,
 .norxy-glass,
 .glass-studio {
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(169, 200, 218, 0.45);
-  box-shadow: 0 4px 20px -2px rgba(32, 33, 36, 0.04);
+  box-shadow: 0 10px 32px -4px rgba(32, 33, 36, 0.05), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  border-radius: 1.25rem;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.studio-card:hover {
+.ios-glass-card:hover,
+.studio-card:hover,
+.glass-studio:hover {
+  background: rgba(255, 255, 255, 0.85);
   border-color: rgba(169, 200, 218, 0.85);
-  box-shadow: 0 10px 30px -4px rgba(32, 33, 36, 0.08);
+  box-shadow: 0 16px 40px -4px rgba(32, 33, 36, 0.08), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+  transform: translateY(-2px);
 }
 
+.ios-glass-panel,
 .studio-panel,
 .norxy-glass-panel,
 .glass-panel {
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
   border: 1px solid rgba(169, 200, 218, 0.55);
-  box-shadow: 0 12px 32px -6px rgba(32, 33, 36, 0.06);
+  box-shadow: 0 16px 48px -6px rgba(32, 33, 36, 0.07), inset 0 1px 2px 0 rgba(255, 255, 255, 0.9);
+  border-radius: 1.5rem;
+}
+
+.ios-glass-subtle {
+  background: rgba(169, 200, 218, 0.16);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(169, 200, 218, 0.45);
+  box-shadow: 0 6px 20px -2px rgba(32, 33, 36, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 0.7);
+  border-radius: 1rem;
 }
 
 .studio-pill,
 .norxy-glass-pill,
 .glass-pill {
-  background: rgba(169, 200, 218, 0.22);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
   border: 1px solid rgba(169, 200, 218, 0.5);
   color: #202124;
-  box-shadow: 0 2px 8px -2px rgba(32, 33, 36, 0.04);
+  box-shadow: 0 2px 8px -2px rgba(32, 33, 36, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 0.8);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .studio-pill:hover,
 .norxy-glass-pill:hover {
-  background: rgba(169, 200, 218, 0.4);
+  background: rgba(255, 255, 255, 0.9);
   border-color: #D66A36;
   color: #202124;
   transform: translateY(-1px);
@@ -101,16 +124,19 @@ body {
 
 .norxy-glass-interactive,
 .glass-studio-hover {
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(169, 200, 218, 0.45);
+  box-shadow: 0 8px 30px -4px rgba(32, 33, 36, 0.05), inset 0 1px 1px 0 rgba(255, 255, 255, 0.85);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .norxy-glass-interactive:hover,
 .glass-studio-hover:hover {
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.85);
   border-color: #D66A36;
-  box-shadow: 0 12px 32px -4px rgba(214, 106, 54, 0.12);
+  box-shadow: 0 14px 36px -4px rgba(214, 106, 54, 0.14), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
   transform: translateY(-2px);
 }
 

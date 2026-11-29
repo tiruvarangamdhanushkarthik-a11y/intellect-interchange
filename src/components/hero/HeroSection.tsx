@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Sparkles, Users, ArrowDown, ExternalLink } from 'lucide-react';
+import { Compass, Sparkles, Users, ArrowDown, ExternalLink, BookOpen } from 'lucide-react';
 import { OFFICIAL_WHATSAPP_COMMUNITY_URL } from '../../data/communitiesData';
 
 interface HeroSectionProps {
@@ -95,6 +95,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             <Compass className="w-3.5 h-3.5 text-[#62666B] transition-transform group-hover:scale-110 group-hover:text-[#D66A36]" />
             <span className="text-xs font-mono tracking-wider text-[#202124] group-hover:text-[#D66A36] uppercase font-semibold">
               Our Projects
+            </span>
+          </button>
+
+          <button
+            onClick={() => onNavigate('journal')}
+            className="studio-pill px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 group cursor-pointer border border-[#A9C8DA]/60 hover:border-[#D66A36] transition-all bg-white/90 shadow-xs"
+          >
+            <BookOpen className="w-3.5 h-3.5 text-[#D66A36] transition-transform group-hover:scale-110" />
+            <span className="text-xs font-mono tracking-wider text-[#202124] group-hover:text-[#D66A36] uppercase font-semibold">
+              The Journal
             </span>
           </button>
 

@@ -32,8 +32,8 @@ const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6'
 );
 
 export const ConnectSection: React.FC = () => {
-  const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/results?search_query=INTELLECT_INTERCHANGE.CO.';
-  const INSTAGRAM_PROFILE_URL = 'https://instagram.com/intellect_interchange.co';
+  const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@dhanushkarthik-2ndcollege';
+  const INSTAGRAM_PROFILE_URL = 'https://instagram.com/2ndcollege';
 
   const handleOpenLink = (url: string) => {
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -64,7 +64,7 @@ export const ConnectSection: React.FC = () => {
       </div>
 
       {/* Hero WhatsApp Community Card */}
-      <div className="bg-white rounded-3xl p-8 sm:p-12 mb-8 relative overflow-hidden border border-[#A9C8DA]/60 shadow-md">
+      <div className="bg-white/75 backdrop-blur-2xl rounded-3xl p-8 sm:p-12 mb-8 relative overflow-hidden border border-[#A9C8DA]/55 shadow-[0_16px_48px_rgba(32,33,36,0.06)]">
         {/* Subtle ambient Ice Blue radial illumination */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#A9C8DA]/30 to-transparent rounded-full blur-3xl -z-0 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-[#A9C8DA]/20 to-transparent rounded-full blur-3xl -z-0 pointer-events-none" />
@@ -103,7 +103,7 @@ export const ConnectSection: React.FC = () => {
         {/* YouTube Card */}
         <div
           onClick={() => handleOpenLink(YOUTUBE_CHANNEL_URL)}
-          className="bg-white p-7 sm:p-8 rounded-2xl border border-[#A9C8DA]/50 hover:border-[#D66A36] transition-all duration-300 group cursor-pointer relative overflow-hidden shadow-xs hover:shadow-md"
+          className="bg-white/70 backdrop-blur-xl p-7 sm:p-8 rounded-2xl border border-[#A9C8DA]/50 hover:border-[#D66A36] hover:bg-white/85 transition-all duration-300 group cursor-pointer relative overflow-hidden shadow-[0_8px_30px_rgba(32,33,36,0.04)] hover:shadow-md"
         >
           <div className="flex items-start justify-between gap-4 mb-4">
             <div className="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
@@ -116,14 +116,14 @@ export const ConnectSection: React.FC = () => {
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-[10px] font-mono tracking-widest text-[#62666B] uppercase font-semibold">
-              VIDEO BROADCASTS & MEDIA
+            <span className="text-[10px] font-mono tracking-widest text-[#D66A36] uppercase font-semibold">
+              YOUTUBE • @dhanushkarthik-2ndcollege
             </span>
             <h4 className="text-xl font-bold tracking-tight text-[#202124] font-display">
-              2ND COLLEGE BROADCASTS
+              2ND COLLEGE YOUTUBE
             </h4>
             <p className="text-xs text-[#62666B] font-normal leading-relaxed pt-1">
-              Deep-dive video dialogues, technology breakdowns, and discussions exploring modern learning and autonomous engineering.
+              Official video destination for 2ND COLLEGE broadcasts, visual essays, and engineering dialogues exploring sovereign software.
             </p>
           </div>
         </div>
@@ -131,7 +131,7 @@ export const ConnectSection: React.FC = () => {
         {/* Instagram Card */}
         <div
           onClick={() => handleOpenLink(INSTAGRAM_PROFILE_URL)}
-          className="bg-white p-7 sm:p-8 rounded-2xl border border-[#A9C8DA]/50 hover:border-[#D66A36] transition-all duration-300 group cursor-pointer relative overflow-hidden shadow-xs hover:shadow-md"
+          className="bg-white/70 backdrop-blur-xl p-7 sm:p-8 rounded-2xl border border-[#A9C8DA]/50 hover:border-[#D66A36] hover:bg-white/85 transition-all duration-300 group cursor-pointer relative overflow-hidden shadow-[0_8px_30px_rgba(32,33,36,0.04)] hover:shadow-md"
         >
           <div className="flex items-start justify-between gap-4 mb-4">
             <div className="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
@@ -158,7 +158,7 @@ export const ConnectSection: React.FC = () => {
       </div>
 
       {/* Direct Collaboration Inquiry Banner */}
-      <div className="bg-[#A9C8DA]/20 p-6 sm:p-8 rounded-2xl border border-[#A9C8DA]/60 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div className="bg-[#A9C8DA]/18 backdrop-blur-xl p-6 sm:p-8 rounded-2xl border border-[#A9C8DA]/55 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 hover:bg-[#A9C8DA]/25 transition-colors">
         <div className="space-y-1">
           <span className="text-[10px] font-mono tracking-widest text-[#202124] uppercase flex items-center gap-2 font-bold">
             <Sparkles className="w-3.5 h-3.5 text-[#D66A36]" />

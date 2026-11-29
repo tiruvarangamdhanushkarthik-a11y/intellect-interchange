@@ -302,53 +302,68 @@ export const BrainCanvas: React.FC<BrainCanvasProps> = ({
     container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // 2. Sculptured Studio Lighting (Polar White, Ice Blue & subtle Burnt Orange rim)
-    // Primary Sculptured Key Light
-    const keyLight = new THREE.DirectionalLight('#FFFFFF', 2.8);
-    keyLight.position.set(5.0, 3.2, 4.0);
+    // 2. Sculptured Studio Lighting (Polar White, Sky Blue & subtle Burnt Orange rim)
+    // Primary Sculptured Key Light with crisp specular brilliance
+    const keyLight = new THREE.DirectionalLight('#FFFFFF', 2.9);
+    keyLight.position.set(5.0, 3.5, 4.2);
     scene.add(keyLight);
 
     // Warm Burnt Orange Subtle Accent Rim Light
-    const rimLight = new THREE.PointLight('#D66A36', 1.6, 18);
+    const rimLight = new THREE.PointLight('#D66A36', 1.8, 18);
     rimLight.position.set(4.5, -2.5, -2.0);
     scene.add(rimLight);
 
-    // Ice Blue Soft Counter Light
-    const counterLight = new THREE.DirectionalLight('#A9C8DA', 2.2);
-    counterLight.position.set(-5.0, 1.8, 3.8);
+    // Translucent Sky Blue Counter Light
+    const counterLight = new THREE.DirectionalLight('#A9D8F2', 2.4);
+    counterLight.position.set(-5.0, 2.0, 3.8);
     scene.add(counterLight);
 
-    // Ice Blue Sub-Rim Fill Light
-    const fillLight = new THREE.PointLight('#A9C8DA', 1.4, 16);
+    // Soft Sky Blue Sub-Rim Fill Light
+    const fillLight = new THREE.PointLight('#A9D8F2', 1.6, 16);
     fillLight.position.set(-4.0, -3.0, -2.5);
     scene.add(fillLight);
 
-    // Soft Ambient Studio Lighting for Clean Light Background
-    const ambientLight = new THREE.AmbientLight('#F3F3F1', 1.1);
+    // Soft Ambient Studio Lighting for Clean Polar White Light Background
+    const ambientLight = new THREE.AmbientLight('#EBF5FA', 1.15);
     scene.add(ambientLight);
 
-    // Subtle overhead white kicker for surface specular highlights
-    const topKicker = new THREE.DirectionalLight('#FFFFFF', 1.0);
-    topKicker.position.set(0, 6.0, 1.0);
+    // Soft overhead white kicker for realistic glossy glass reflections
+    const topKicker = new THREE.DirectionalLight('#FFFFFF', 1.5);
+    topKicker.position.set(0, 6.0, 2.0);
     scene.add(topKicker);
 
     // 3. Materials
-    // Ultra-sharp Satin Physical Material with crisp specular sheen and refined clearcoat
+    // Translucent Sky Blue Glass Physical Material with soft white reflections & realistic light depth
     const brainMaterial = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#e2e5e9'),
-      roughness: 0.42,
-      metalness: 0.12,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.22,
-      reflectivity: 0.65,
-      transmission: 0.04,
-      thickness: 0.8,
+      color: new THREE.Color('#A9D8F2'),
+      transparent: true,
+      opacity: 0.88,
+      roughness: 0.24,
+      metalness: 0.05,
+      clearcoat: 0.95,
+      clearcoatRoughness: 0.12,
+      reflectivity: 0.92,
+      transmission: 0.42,
+      thickness: 1.5,
+      ior: 1.48,
+      attenuationColor: new THREE.Color('#78C2EC'),
+      attenuationDistance: 1.6,
     });
 
-    const stemMaterial = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#d8dce2'),
-      roughness: 0.48,
-      metalness: 0.08,
+    const stemMaterial = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color('#9CD0EE'),
+      transparent: true,
+      opacity: 0.82,
+      roughness: 0.30,
+      metalness: 0.04,
+      clearcoat: 0.80,
+      clearcoatRoughness: 0.18,
+      reflectivity: 0.80,
+      transmission: 0.36,
+      thickness: 1.2,
+      ior: 1.44,
+      attenuationColor: new THREE.Color('#68B4E0'),
+      attenuationDistance: 1.5,
     });
 
     // 4. Construct Anatomical Brain Hierarchy with Enhanced Tessellation

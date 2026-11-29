@@ -3,7 +3,6 @@ import {
   Bot, 
   Cpu, 
   Terminal, 
-  Layers, 
   ChevronRight, 
   ChevronDown, 
   Archive, 
@@ -107,64 +106,36 @@ export const ProjectsSection: React.FC = () => {
       ],
     },
     {
-      id: 'jarvis',
-      name: 'JARVIS MARK 53',
-      tagline: 'Autonomous Multimodal Desktop & System Companion',
-      category: 'AUTONOMOUS AGENTS',
-      status: 'ACTIVE R&D',
+      id: 'lucas',
+      name: 'L.U.C.A.S',
+      tagline: 'Personal AI Assistant with Natural, Familiar Communication',
+      category: 'PERSONAL AI ASSISTANT',
+      status: 'ACTIVE DEVELOPMENT',
       statusType: 'orange',
       icon: Terminal,
-      stack: ['Local LLMs', 'Vision OCR', 'Voice Telemetry', 'Desktop Automation'],
+      stack: ['Natural Language', 'Familiar Dialogue', 'Context Awareness', 'Personal Assistant'],
       description:
-        'A customized multimodal system assistant operating at OS level. Features automated developer workflow assistance, screen context parsing, and hands-free voice-directed system control.',
+        'A personal AI assistant project created and independently developed by T. Dhanush Karthik, engineered with natural, familiar communication and intuitive companionship for everyday interactions and deep context understanding.',
       updates: [
         {
           phase: 'Phase 01',
-          title: 'Vision Perception & Screen Parsing',
-          detail: 'Implemented real-time active window capture and DOM/UI element coordinate resolution for localized command execution.',
+          title: 'Speech & Neural Tone Architecture',
+          detail: 'Architected natural speech synthesis and responsive dialogue turn-taking tailored for conversational intimacy.',
           date: 'Completed',
           completed: true,
         },
         {
           phase: 'Phase 02',
-          title: 'On-Device Inference Latency Tuning',
-          detail: 'Quantized neural weights and optimized GPU compute shaders, reducing local voice interaction latency by 40%.',
+          title: 'Familiar Dialogue & Memory Retrieval',
+          detail: 'Engineered personalized contextual memory allowing seamless recall of personal preferences, recurring tasks, and habits.',
           date: 'Completed',
           completed: true,
         },
         {
           phase: 'Phase 03',
-          title: 'Developer Toolchain Autopilot',
-          detail: 'Iterating on autonomous git orchestration, test-failure root cause analysis, and multi-workspace indexing.',
+          title: 'Natural Context & Companion Integration',
+          detail: 'Integrating proactive multi-context understanding and natural conversational rhythm for everyday personal assistance.',
           date: 'In Progress',
-          completed: false,
-        },
-      ],
-    },
-    {
-      id: 'horizon',
-      name: 'FUTURE HORIZON',
-      tagline: 'Decentralized Knowledge Commons & Cognitive Interfaces',
-      category: 'FRONTIER INCUBATION',
-      status: 'INCUBATING',
-      statusType: 'neutral',
-      icon: Layers,
-      stack: ['Cognitive Modeling', 'P2P Sync', 'Zero-Knowledge Proofs'],
-      description:
-        'Exploratory research exploring open neural peer-to-peer protocols where student-built AI agents collaborate and verify proofs without central platform rent-seeking.',
-      updates: [
-        {
-          phase: 'Phase 01',
-          title: 'Theoretical Problem Formulation',
-          detail: 'Documented foundational whitepaper on decentralizing institutional credential barriers through algorithmic merit.',
-          date: 'Completed',
-          completed: true,
-        },
-        {
-          phase: 'Phase 02',
-          title: 'Architecture Blueprint Formulation',
-          detail: 'Synthesizing technical requirements for peer-to-peer knowledge graphs and reproducible verification.',
-          date: 'Active',
           completed: false,
         },
       ],
@@ -208,10 +179,10 @@ export const ProjectsSection: React.FC = () => {
               <button
                 key={proj.id}
                 onClick={() => setSelectedProjectId(proj.id)}
-                className={`w-full text-left p-5 rounded-2xl transition-all duration-300 relative overflow-hidden group cursor-pointer ${
+                className={`w-full text-left p-5 rounded-2xl transition-all duration-300 relative overflow-hidden group cursor-pointer backdrop-blur-xl ${
                   isSelected
-                    ? 'bg-white border-2 border-[#D66A36] shadow-md'
-                    : 'bg-white/80 border border-[#A9C8DA]/60 hover:bg-white hover:border-[#A9C8DA]'
+                    ? 'bg-white/85 border-2 border-[#D66A36] shadow-[0_12px_32px_rgba(214,106,54,0.12)]'
+                    : 'bg-white/65 border border-[#A9C8DA]/50 hover:bg-white/80 hover:border-[#A9C8DA]/80 shadow-[0_6px_20px_rgba(32,33,36,0.03)]'
                 }`}
               >
                 {/* Active Indicator Accent Line */}
@@ -260,7 +231,7 @@ export const ProjectsSection: React.FC = () => {
         </div>
 
         {/* Right Detail Showcase: Active Project Overview & Timeline */}
-        <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 space-y-7 border border-[#A9C8DA]/60 shadow-md">
+        <div className="lg:col-span-7 bg-white/75 backdrop-blur-2xl rounded-2xl p-6 sm:p-8 space-y-7 border border-[#A9C8DA]/55 shadow-[0_16px_48px_rgba(32,33,36,0.06)]">
           {/* Active Project Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#A9C8DA]/30">
             <div>
@@ -362,7 +333,7 @@ export const ProjectsSection: React.FC = () => {
         </button>
 
         {showArchive && (
-          <div className="mt-4 p-5 rounded-xl bg-white border border-[#A9C8DA]/60 space-y-3 animate-in fade-in duration-300 shadow-xs">
+          <div className="mt-4 p-5 rounded-xl bg-white/70 backdrop-blur-xl border border-[#A9C8DA]/50 space-y-3 animate-in fade-in duration-300 shadow-[0_8px_24px_rgba(32,33,36,0.04)]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#A9C8DA]/30">
               <div>
                 <h4 className="text-xs font-mono font-bold text-[#202124] uppercase">
