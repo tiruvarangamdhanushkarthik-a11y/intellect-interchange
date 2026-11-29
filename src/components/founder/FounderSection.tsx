@@ -1,6 +1,6 @@
 import React from 'react';
 import founderImage from '../../assets/founder.png';
-import { Sparkles, Terminal, Cpu, Compass, Quote, BookOpen, ChevronRight } from 'lucide-react';
+import { Sparkles, Terminal, Cpu, Compass, Quote, BookOpen, ChevronRight, Mic, Radio } from 'lucide-react';
 
 export const FounderSection: React.FC = () => {
   return (
@@ -63,22 +63,47 @@ export const FounderSection: React.FC = () => {
           </div>
 
           {/* Quick Credential Highlights */}
-          <div className="mt-4 grid grid-cols-2 gap-3 text-left">
-            <div className="liquid-glass-pill p-3 rounded-xl border-white/70 shadow-xs transition-all">
-              <span className="text-[10px] font-mono tracking-widest text-[#62666B] uppercase block mb-1 font-semibold relative z-10">
-                DOMAIN FOCUS
-              </span>
-              <span className="text-xs font-semibold text-[#202124] relative z-10">
-                AI & Systems Robotics
-              </span>
+          <div className="mt-4 space-y-3 text-left">
+            {/* Primary Credentials: Focused Domains & Organization */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="liquid-glass-pill p-3 rounded-xl border-white/70 shadow-xs transition-all">
+                <span className="text-[10px] font-mono tracking-widest text-[#62666B] uppercase block mb-1 font-semibold relative z-10">
+                  FOCUSED DOMAINS
+                </span>
+                <span className="text-xs font-semibold text-[#202124] relative z-10">
+                  Artificial Intelligence
+                </span>
+              </div>
+              <div className="liquid-glass-pill p-3 rounded-xl border-white/70 shadow-xs transition-all">
+                <span className="text-[10px] font-mono tracking-widest text-[#62666B] uppercase block mb-1 font-semibold relative z-10">
+                  ORGANIZATION
+                </span>
+                <span className="text-xs font-semibold text-[#202124] relative z-10">
+                  2ND COLLEGE
+                </span>
+              </div>
             </div>
-            <div className="liquid-glass-pill p-3 rounded-xl border-white/70 shadow-xs transition-all">
-              <span className="text-[10px] font-mono tracking-widest text-[#62666B] uppercase block mb-1 font-semibold relative z-10">
-                ORGANIZATION
-              </span>
-              <span className="text-xs font-semibold text-[#202124] relative z-10">
-                2ND COLLEGE
-              </span>
+
+            {/* Professional Roles Directly Below Focused Domains */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="liquid-glass-pill p-3 rounded-xl border-white/70 shadow-xs transition-all">
+                <span className="text-[10px] font-mono tracking-widest text-[#62666B] uppercase block mb-1 font-semibold relative z-10">
+                  PROFESSIONAL ROLE
+                </span>
+                <span className="text-xs font-semibold text-[#202124] relative z-10 flex items-center gap-1.5">
+                  <Mic className="w-3.5 h-3.5 text-[#D66A36]" />
+                  Speaker
+                </span>
+              </div>
+              <div className="liquid-glass-pill p-3 rounded-xl border-white/70 shadow-xs transition-all">
+                <span className="text-[10px] font-mono tracking-widest text-[#62666B] uppercase block mb-1 font-semibold relative z-10">
+                  PROFESSIONAL ROLE
+                </span>
+                <span className="text-xs font-semibold text-[#202124] relative z-10 flex items-center gap-1.5">
+                  <Radio className="w-3.5 h-3.5 text-[#D66A36]" />
+                  Host
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -112,7 +137,7 @@ export const FounderSection: React.FC = () => {
                 <strong className="text-[#202124] font-medium">T. Dhanush Karthik</strong> is a systems engineer, software craftsman, and creator pioneering sovereign learning technologies. Witnessing the severe intellectual bottleneck created by standardized examinations, he established <strong className="text-[#202124] font-medium">2ND COLLEGE</strong> as an independent creative company and technological sanctuary for builders who reject artificial limits.
               </p>
               <p className="text-sm sm:text-base text-[#62666B] leading-relaxed font-normal">
-                Directly orchestrating projects ranging from <span className="text-[#202124] font-mono text-xs px-2 py-0.5 rounded bg-white/40 border border-white/60 font-medium">StudyMate AI</span> to the <span className="text-[#202124] font-mono text-xs px-2 py-0.5 rounded bg-white/40 border border-white/60 font-medium">IIRO</span> robotics framework and the <span className="text-[#202124] font-mono text-xs px-2 py-0.5 rounded bg-white/40 border border-white/60 font-medium">L.U.C.A.S</span> personal AI assistant, he champions a return to first-principles creation, code execution, and peer-to-peer intellect.
+                Directly orchestrating projects ranging from <span className="text-[#202124] font-mono text-xs px-2 py-0.5 rounded bg-white/40 border border-white/60 font-medium">StudyMate AI</span> to the <span className="text-[#202124] font-mono text-xs px-2 py-0.5 rounded bg-white/40 border border-white/60 font-medium">IIRO</span> framework and the <span className="text-[#202124] font-mono text-xs px-2 py-0.5 rounded bg-white/40 border border-white/60 font-medium">L.U.C.A.S</span> personal AI assistant, he champions a return to first-principles creation, code execution, and peer-to-peer intellect.
               </p>
               <div className="pt-2">
                 <button
